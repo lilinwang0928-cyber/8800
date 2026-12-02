@@ -443,7 +443,7 @@ canvas.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cu
 .bx.slot.no{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-bg)}
 .bx .cus{font-size:1.4rem;font-weight:700}
 .pair{display:flex;flex-direction:column;gap:6px}
-.bx .u.st{gap:0}.bx .u.st .k{width:34px;height:34px}
+.u2{display:inline-flex;gap:2px;align-items:center}.bx .u2 .k{width:34px;height:34px}.bx .u.st{gap:0}.bx .u.st .k{width:34px;height:34px}
 .bx.lc .lin{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;text-align:center;font-family:var(--latin);font-size:1.9rem;color:var(--ink);padding:0;outline:none}
 .bx.lc .lin:focus{background:var(--coral-bg)}
 .bx.lc .x{position:absolute;top:2px;right:2px;z-index:3;width:20px;height:20px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet);color:var(--soft);font-size:11px;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -1105,7 +1105,7 @@ var SH=[
  ["01","01","a","ㄝㄚ","Aa",0,"k",0,"æ",[[49]]],["02","02","e","ㄝ","Ee",0,"k",0,"ɛ",[[45]]],["03","03","i","ㄧㄜ","Ii",0,"ck",0,"ɪ",[[62]]],
  ["04","04","o","ㄚ","Oo",0,"k",0,"ɑ",[[46]]],["05","05","u","ㄜ","Uu",0,"ck",0,"ʌ",[[44]]],["06","06","a","ㄝㄧ","a_e / ai / ay / ei",1,"ck",0,"e",[[48]]],
  ["0716","07","e","ㄧ","e_e / ea",1,"k",0,"i",[[66]]],["08","08","i","ㄞ","i_e / ie / _y",1,"k",0,"aɪ",[[51]]],
- ["09","09","o","ㄜㄨ","o_e / oa / oe",1,"k",0,"o",[[651]]],["10","10","u","ㄧㄨ","u_e / ue / ew",1,"k",0,"ju",[[65]]],
+ ["09","09","o","ㄜㄨ","o_e / oa / oe",1,"k",0,"o",[[651]]],["10","10","u","ㄧㄨ","u_e / ue / ew",1,"k",0,"ju",[[601],[60]]],
  ["11","11","ar","ㄚㄦ","ar",0,"k",1,"ɑr",[[46,47]]],["12","12","er","ㄦ","er",0,"k",1,"ɝ",[[47]]],["13","13","ir","ㄦ","ir",0,"ck",1,"ɝ",[[47]]],
  ["14","14","or","ㄛㄦ","or",0,"k",1,"ɔr",[[43,47]]],["15","15","ur","ㄦ","ur",0,"ck",1,"ɝ",[[47]]],["16","16","ee","ㄧ","ee",0,"ck",1,"i",[[66]]],["17","17","oo","ㄨㄜ","oo",0,"k",1,"ʊ",[[63]]],["18","18","ou","ㄝㄠ","ou / ow",0,"k",1,"aʊ",[[50]]],
  ["19","19","oi","ㄛㄧ","oi / oy",0,"k",1,"ɔɪ",[[43,601]]],["20","20","air","ㄝㄦ","air / ear / _are",0,"k",1,"ɛr",[[45,47]]]
@@ -1125,6 +1125,7 @@ var STEPS=[[1,4],[5,8],[9,10],[0,10],[11,13],[14,16],[11,16],[17,20],[11,20],[0,
 /* ===== SoR專利注音 HTML ===== */
 function uKey(u){return u.join("+");}
 function unitHTML(u){if(typeof u==="string"&&u.indexOf("cus:")===0)return '<span class="u"><span class="cus">'+esc(u.slice(4))+'</span></span>';
+  if(typeof u==="string"&&u.indexOf("|")>0)return '<span class="u2">'+u.split("|").map(unitHTML).join("")+'</span>';
   if(typeof u==="string")u=u.split("+");
   return '<span class="u'+(u.length>1?" st":"")+'">'+u.map(function(id){return '<i class="k k'+id+'"></i>';}).join("")+'</span>';}
 function seqHTML(us,noneLabel){if(!us.length)return noneLabel?'<span class="us"><span class="none">'+noneLabel+'</span></span>':'<span class="us"></span>';
@@ -1338,14 +1339,14 @@ function drawStars(){var h="",any=false;SH.forEach(function(_,i){var s=sheet(i),
 var LBL={"1":"/b/","2":"/p/","3":"/m/","4":"/f/","14":"/d/","15":"/t/","12":"/n/","19":"/l/","21":"/g/","22":"/k/","23":"/h/","38":"/s/","40":"/θ/","41":"/ð/",
  "35+60":"/r/","32+60":"/dr/","33+60":"/tr/","39":"/z/","9":"/v/","29":"/dʒ/","30":"/tʃ/","31":"/ʃ/",
  "5":"字尾 /b/","6":"字尾 /p/","16":"字尾 /d/","17":"字尾 /t/","24":"字尾 /g/","25":"字尾 /k/","7":"字尾 /m/","18":"字尾 /n/","8":"字尾 /f/","27+621":"字尾 /tʃ/","28+621":"字尾 /ʃ/",
- "45":"/ɛ/","48":"/e/","49":"/æ/","50":"/aʊ/","62":"/ɪ/","63":"/ʊ/","651":"/o/","46":"/ɑ/","44":"/ʌ/","60":"/u/","66":"/i/","51":"/aɪ/","65":"/ju/","47":"/ɝ/",
+ "45":"/ɛ/","48":"/e/","49":"/æ/","50":"/aʊ/","62":"/ɪ/","63":"/ʊ/","651":"/o/","46":"/ɑ/","44":"/ʌ/","60":"/u/","66":"/i/","51":"/aɪ/","601|60":"/ju/","47":"/ɝ/",
  "46+47":"/ɑr/","43+47":"/ɔr/","45+47":"/ɛr/","43+601":"/ɔɪ/"};
 var PAL=[["頭子音",["1","2","3","4","14","15","12","19","21","22","23","38","40","41","35+60","32+60","33+60","39","9","29","30","31"]],
  ["尾子音",["5","6","16","17","24","25","7","18","8","27+621","28+621","38","40"]],
- ["母音",["45","48","49","50","62","63","651","46","44","60","66","51","65","47","46+47","43+47","45+47","43+601"]]];
+ ["母音",["45","48","49","50","62","63","651","46","44","60","66","51","601|60","47","46+47","43+47","45+47","43+601"]]];
 var PAL_ZH=["10","11","13","26","27","28","32","33","34","35","36","37","42","43","52","54","55","56","57","58","561","601","621"];
 var VM={a:"49",e:"45",i:"62",o:"46",u:"44",a_e:"48",ai:"48",ay:"48",ei:"48",eigh:"48",ee:"66",ea:"66",e_e:"66",ey:"66",i_e:"51",ie:"51",igh:"51",y:"51",
- o_e:"651",oa:"651",oe:"651",u_e:"65",ue:"65",ew:"65",ar:"46+47",er:"47",ir:"47",ur:"47",or:"43+47",oo:"63",ou:"50",ow:"50",oi:"43+601",oy:"43+601",air:"45+47",ear:"45+47",are:"45+47",_are:"45+47"};
+ o_e:"651",oa:"651",oe:"651",u_e:"601|60",ue:"601|60",ew:"601|60",ar:"46+47",er:"47",ir:"47",ur:"47",or:"43+47",oo:"63",ou:"50",ow:"50",oi:"43+601",oy:"43+601",air:"45+47",ear:"45+47",are:"45+47",_are:"45+47"};
 var OM={b:"1",p:"2",m:"3",f:"4",ph:"4",d:"14",t:"15",n:"12",l:"19",g:"21",k:"22",c:"22",h:"23",s:"38",th:"40",r:"35+60",dr:"32+60",tr:"33+60",v:"9",z:"39",j:"29",ch:"30",sh:"31",w:"60",y:"601"};
 var CM={b:"5",p:"6",d:"16",t:"17",g:"24",k:"25",c:"25",ck:"25",m:"7",n:"18",s:"38",ss:"38",ph:"8",f:"8",ff:"8",th:"40",ch:"27+621",tch:"27+621",sh:"28+621",l:"19",ll:"19"};
 function ppParse(t){return t.replace(/\s+/g,"").toLowerCase().split("-").filter(function(x){return x!=="";});}
