@@ -317,6 +317,8 @@ h3.dot{margin:10px 0 0;display:flex;align-items:center;gap:8px}h3.dot::before{co
 .egg-cover small{font-weight:700}.egg-cover b{font-size:1.4rem;background:#fff;color:#2f2a20;padding:2px 14px;border-radius:4px}
 .eg-tab{margin:12px 0;flex-wrap:wrap}
 .eg-page{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.eg-motto{text-align:center;font-size:1.15rem;font-weight:700;letter-spacing:.15em;margin:0}
+.cl-t{margin:10px 0 -4px;font-family:var(--latin);font-size:1.05rem}
 .eg-say{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:700}
 .who{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 9px}.who.dr{background:var(--rule2);color:var(--ink)}.who.pg{background:#2b2b2b;color:#fff}
 .who.pg{margin-left:14px}
@@ -695,7 +697,7 @@ section{display:flex;flex-direction:column;gap:14px}
   <section id="view-abc" hidden>
     <div class="egg-cover"><small>心靜下來、優雅地</small><b>準備開始畫歪蛋</b></div>
     <div class="seg eg-tab" id="egTab" role="group" aria-label="習字本單元">
-      <button type="button" data-p="1">一、練歪蛋前的準備</button><button type="button" data-p="2">二、邊唸邊描歪蛋</button><button type="button" data-p="3">三、我會把歪蛋畫完</button><button type="button" data-p="4">四、點點連連畫歪蛋</button><button type="button" data-p="5">五、優雅地畫歪蛋</button><button type="button" data-p="6">六、臺灣雙語六線譜</button><button type="button" data-p="7">七、吐捲舌畫歪蛋</button><button type="button" data-p="8">英文 26 個字母</button>
+      <button type="button" data-p="1">一、練歪蛋前的準備</button><button type="button" data-p="2">二、邊唸邊描歪蛋</button><button type="button" data-p="3">三、我會把歪蛋畫完</button><button type="button" data-p="4">四、點點連連畫歪蛋</button><button type="button" data-p="5">五、優雅地畫歪蛋</button><button type="button" data-p="6">六、臺灣雙語六線譜</button><button type="button" data-p="7">七、吐捲舌畫歪蛋</button><button type="button" data-p="8">英文 26 個字母</button><button type="button" data-p="9">臺灣雙語抄經典</button><button type="button" data-p="10">空白六線譜</button>
     </div>
     <div class="row"><label class="sm">筆粗 <input type="range" id="egPen" min="2" max="10" value="4"></label><span class="sm">在灰色導引線上描，或照著示範在旁邊畫。每一格右上角都有擦子。</span></div>
 
@@ -770,7 +772,34 @@ section{display:flex;flex-direction:column;gap:14px}
       <div class="abc-grid" id="abcGrid"></div>
       <h3>字母習字板</h3>
       <div class="row"><button type="button" class="btn" id="abcPrev">‹ 上一個</button><b id="abcCur" class="abc-cur">Aa</b><button type="button" class="btn" id="abcNext">下一個 ›</button><button type="button" class="btn" id="abcSay">🔊 唸</button></div>
-      <figure class="wpad" style="aspect-ratio:2.4/1"><svg class="gd" id="g_8" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8"></canvas><button type="button" class="btn er" data-er="c_8">🧽 擦掉</button><figcaption>照著灰色字母描，再自己寫</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1120/290"><svg class="gd" id="g_8" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8"></canvas><button type="button" class="btn er" data-er="c_8">🧽 擦掉</button><figcaption>學而時習字六線譜：紅線是基線。左邊看示範，右邊照淡色字描，再自己寫</figcaption></figure>
+      <h3>高山體小寫連寫：abc…z</h3>
+      <p class="sm">x 高度寫在紅線和上一條線之間；b d f h k l t 往上寫到「高」，f g j p q y z 往下寫到「深」。</p>
+      <figure class="wpad" style="aspect-ratio:900/400"><svg class="gd" id="g_8r" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8r"></canvas><button type="button" class="btn er" data-er="c_8r">🧽 擦掉</button></figure>
+      <figure class="wpad" style="aspect-ratio:900/390"><svg class="gd" id="g_8t" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8t"></canvas><button type="button" class="btn er" data-er="c_8t">🧽 擦掉</button><figcaption>照著淡色連寫描一遍</figcaption></figure>
+    </div>
+    <div class="eg-page card" data-p="9" hidden>
+      <h3>臺灣雙語抄經典</h3>
+      <p class="eg-motto">美語課先是體育課；英文課先是美術課。</p>
+      <p class="sm">每一句三行：先看示範、再照淡色字描、最後自己寫。慢慢寫，筆畫連起來。</p>
+      <h4 class="cl-t">1. Rain, rain, go away;</h4>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_1d" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rain, rain, go away; 高山體示範"></svg><figcaption>示範</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_1t" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_1t"></canvas><button type="button" class="btn er" data-er="c_9_1t">🧽 擦掉</button><figcaption>描寫</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_1w" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_1w"></canvas><button type="button" class="btn er" data-er="c_9_1w">🧽 擦掉</button><figcaption>自己寫</figcaption></figure>
+      <h4 class="cl-t">2. Come again some other day;</h4>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_2d" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Come again some other day; 高山體示範"></svg><figcaption>示範</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_2t" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_2t"></canvas><button type="button" class="btn er" data-er="c_9_2t">🧽 擦掉</button><figcaption>描寫</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_2w" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_2w"></canvas><button type="button" class="btn er" data-er="c_9_2w">🧽 擦掉</button><figcaption>自己寫</figcaption></figure>
+      <h4 class="cl-t">3. Little Johnny wants to play.</h4>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_3d" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Little Johnny wants to play. 高山體示範"></svg><figcaption>示範</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_3t" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_3t"></canvas><button type="button" class="btn er" data-er="c_9_3t">🧽 擦掉</button><figcaption>描寫</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_9_3w" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_9_3w"></canvas><button type="button" class="btn er" data-er="c_9_3w">🧽 擦掉</button><figcaption>自己寫</figcaption></figure>
+    </div>
+
+    <div class="eg-page card" data-p="10" hidden>
+      <h3>空白六線譜</h3>
+      <div class="row"><button type="button" class="btn" id="sixPrint">🖨 列印空白六線譜</button><span class="sm">可以直接在上面寫，也可以印出來用鉛筆練。</span></div>
+      <figure class="wpad" style="aspect-ratio:1000/1130"><svg class="gd" id="g_10" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_10"></canvas><button type="button" class="btn er" data-er="c_10">🧽 擦掉</button></figure>
     </div>
   </section>
 
@@ -1793,7 +1822,11 @@ function GUIDE(id){var g=$("g_"+id);if(!g)return;var vb="0 0 200 200",h=ARW;
   case"6a":vb="0 0 300 140";h+=staff(20,20,260,20)+E(150,70,8,16,38,'stroke="currentColor" stroke-width="2.6" opacity=".85"');break;
   case"6b":vb="0 0 600 470";for(var s3=0;s3<4;s3++){var y0=12+s3*115;h+=staff(10,y0,580,18);for(var k3=0;k3<20;k3++)h+=E(32+k3*28.5,y0+45,7.5,14.5,38,'stroke="currentColor" stroke-width="2" opacity=".28"');}break;
   case"7a":case"7b":case"7c":vb="0 0 800 200";h+=staff(10,20,780,30);for(var k4=0;k4<6;k4++)h+=E(55+k4*78,95,22,42,38,'stroke="currentColor" stroke-width="2.4" opacity=".3"');for(var k5=0;k5<6;k5++)h+=E(530+k5*42,125,10,20,38,'stroke="currentColor" stroke-width="2" opacity=".3"');break;
-  case"8":vb="0 0 720 300";h+=staff(10,30,700,48)+curSvg(abcI,30,.28)+curSvg(abcI,375,.12);break;}
+  case"8":vb="0 0 1120 290";h+=staff6(50,40,1050,40,true)+curSvg(abcI,70,.9,160,40,470)+curSvg(abcI,590,.2,160,40,490);break;
+  case"8r":vb="0 0 900 400";h+=staff6(50,40,830,30,true)+stripSvg("a1",62,130,30,.95,810)+staff6(50,225,830,30)+stripSvg("a2",62,315,30,.95,810);break;
+  case"8t":vb="0 0 900 390";h+=staff6(50,15,830,30)+stripSvg("a1",62,105,30,.18,810)+staff6(50,200,830,30)+stripSvg("a2",62,290,30,.18,810);break;
+  case"10":vb="0 0 1000 1130";h+='<text x="500" y="46" font-size="36" font-weight="700" text-anchor="middle" fill="currentColor">臺灣雙語高山體</text>';for(var b10=0;b10<4;b10++)h+=staff6(70,115+b10*260,900,34,b10===0);break;
+  default:var m9=/^9_(\d)([dtw])$/.exec(id);if(m9){vb="0 0 1480 270";h+=staff6(60,22,1400,43)+(m9[2]==="w"?"":stripSvg("s"+m9[1],75,22+3*43,43,m9[2]==="d"?.95:.2,1380));}}
   g.setAttribute("viewBox",vb);g.innerHTML=h.split("#ah)").join("#ah_"+id+")").replace('id="ah"','id="ah_'+id+'"');}
 function drawEG(){[].forEach.call($("egTab").children,function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-p")===egP);});
   [].forEach.call(document.querySelectorAll(".eg-page"),function(p){p.hidden=+p.getAttribute("data-p")!==egP;});
@@ -1801,6 +1834,9 @@ function drawEG(){[].forEach.call($("egTab").children,function(b){b.setAttribute
   if(egP===2&&!$("egNums").children.length){$("egNums").innerHTML="一二三四五六七".split("").map(function(c){return "<span>"+c+"</span>";}).join("")+"<i></i>"+"七六五四三二一".split("").map(function(c){return "<span>"+c+"</span>";}).join("");}
   if(egP===8)drawABC();
   requestAnimationFrame(function(){sizeInk(pg);});}
+$("sixPrint").addEventListener("click",function(){var w=window.open("","_blank");if(!w){return;}
+  var sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 900" style="width:100%;height:auto;color:#333">'+(function(){var h='<text x="650" y="48" font-size="38" font-weight="700" text-anchor="middle" fill="currentColor">臺灣雙語高山體</text>';for(var b=0;b<4;b++)h+=staff6(60,110+b*200,1220,24,b===0);return h;})()+'</svg>';
+  w.document.write('<!doctype html><meta charset="utf-8"><title>空白六線譜</title><style>@page{size:A4 landscape;margin:10mm}body{margin:0;font-family:system-ui,sans-serif}</style>'+sv+sv.replace('臺灣雙語高山體','')+'<script>onload=function(){print()}<\/script>');w.document.close();});
 $("egTab").addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(!b)return;stopAll();egP=+b.getAttribute("data-p");drawEG();});
 $("view-abc").addEventListener("click",function(e){var b=e.target.closest("button[data-er]");if(!b)return;var c=$(b.getAttribute("data-er"));c.getContext("2d").clearRect(0,0,c.width,c.height);});
 bindInk($("view-abc"),function(){return +$("egPen").value;});
@@ -1809,9 +1845,17 @@ $("egCount").addEventListener("click",function(){stopAll();var S=$("egNums").que
   var step=function(){if(prev)prev.classList.remove("on");if(n>=S.length){stopWU();return;}var el=S[n];tick(n%7===0);el.classList.add("on");prev=el;n++;};step();wuT=setInterval(step,60000/store.bpm);});
 $("egCountStop").addEventListener("click",stopWU);
 /* 臺灣雙語高山體：取自講義第 3 頁的手寫字母（img/cursive/A.png…Z.png，大寫＋小寫一張） */
-var CUR_WH=[[209,80],[204,80],[194,82],[224,85],[206,85],[229,131],[204,131],[235,86],[230,86],[204,139],[248,89],[259,87],[262,89],[212,71],[191,80],[186,123],[202,127],[200,76],[217,83],[223,85],[226,86],[230,88],[249,87],[219,86],[236,138],[225,143]];
+var CUR_WH=[[209,80,75],[204,80,75],[194,82,76],[224,85,79],[206,85,79],[229,131,76],[204,131,74],[235,86,80],[230,86,80],[204,139,75],[248,89,82],[259,87,81],[262,89,83],[212,71,65],[191,80,74],[186,123,68],[202,127,73],[200,76,71],[217,83,77],[223,85,79],[226,86,80],[230,88,82],[249,87,81],[219,86,79],[236,138,75],[225,143,75]],CUR_U=23,STRIP={"s1":{"w":1246,"h":192,"base":121.0,"unit":43},"s2":{"w":1337,"h":155,"base":98.0,"unit":43},"s3":{"w":1352,"h":146,"base":92.0,"unit":43},"a1":{"w":637,"h":157,"base":87.0,"unit":28.2},"a2":{"w":789,"h":154,"base":87.0,"unit":28.2}};
 function curImg(i,k){var d=CUR_WH[i],L=AZ.charAt(i);return '<img src="img/cursive/'+L+'.png" width="'+Math.round(d[0]*k)+'" height="'+Math.round(d[1]*k)+'" alt="'+L+L.toLowerCase()+'（臺灣雙語高山體）" loading="lazy">';}
-function curSvg(i,x,op){var d=CUR_WH[i],k=Math.min(1.25,330/d[0]),base=30+3*48;return '<image href="img/cursive/'+AZ.charAt(i)+'.png" x="'+x+'" y="'+(base-74*k)+'" width="'+d[0]*k+'" height="'+d[1]*k+'" opacity="'+op+'"/>';}
+function curSvg(i,x,op,base,g,maxw){var d=CUR_WH[i],k=Math.min(g/CUR_U,maxw/d[0]);return '<image href="img/cursive/'+AZ.charAt(i)+'.png" x="'+x+'" y="'+(base-d[2]*k)+'" width="'+d[0]*k+'" height="'+d[1]*k+'" opacity="'+op+'"/>';}
+/* 學而時習字六線譜：六條線、第四條紅線是基線，左邊是紅藍雙圈記號 */
+function staff6(x,y,w,g,hdr){var h='',i,yy;
+  if(hdr)h+='<text x="'+x+'" y="'+(y-g*.45)+'" font-size="'+g*.42+'" font-weight="700" fill="currentColor" opacity=".75" font-family="system-ui,sans-serif" letter-spacing=".5">GENTLY SL<tspan fill="#e08a8a">O</tspan>W &amp; SL<tspan fill="#8aa6d6">O</tspan>WLY GENTLE</text><text x="'+(x+w)+'" y="'+(y-g*.45)+'" font-size="'+g*.42+'" font-weight="700" fill="currentColor" opacity=".75" text-anchor="end">學而時習字六線譜</text>';
+  for(i=0;i<6;i++){yy=y+i*g;h+='<line x1="'+x+'" x2="'+(x+w)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(i===3?"#e08a8a":"currentColor")+'" stroke-width="'+(i===3?2:1.1)+'" opacity="'+(i===3?1:.55)+'"/>';}
+  h+='<line x1="'+x+'" x2="'+x+'" y1="'+y+'" y2="'+(y+5*g)+'" stroke="currentColor" stroke-width="1.1" opacity=".55"/><line x1="'+(x+w)+'" x2="'+(x+w)+'" y1="'+y+'" y2="'+(y+5*g)+'" stroke="currentColor" stroke-width="1.1" opacity=".55"/>';
+  var mx=x-g*.95,my=y+3*g,u=g*.34,loop=function(dx,col){return '<path d="M'+(mx+dx)+' '+my+'c'+u*.9+' '+(-u*.2)+' '+u*1.1+' '+(-u*1.5)+' '+u*.35+' '+(-u*1.6)+'s'+(-u*.6)+' '+u*1.2+' '+u*.15+' '+u*1.6+'" fill="none" stroke="'+col+'" stroke-width="'+Math.max(1.6,g*.07)+'" stroke-linecap="round"/>';};
+  h+=loop(0,"#e08a8a")+loop(u*.75,"#8aa6d6");return h;}
+function stripSvg(k,x,base,g,op,maxw){var m=STRIP[k],sc=Math.min(g/m.unit,maxw/m.w);return '<image href="img/cursive/'+(k.charAt(0)==="a"?"abc"+k.slice(1):"sent"+k.slice(1))+'.png" x="'+x+'" y="'+(base-m.base*sc)+'" width="'+m.w*sc+'" height="'+m.h*sc+'" opacity="'+op+'"/>';}
 function drawABC(){var h="";for(var i=0;i<26;i++){var L=AZ.charAt(i);h+='<button type="button" class="abc-card'+(i===abcI?" on":"")+'" data-i="'+i+'" aria-label="字母 '+L+'"><span class="pr">'+L+L.toLowerCase()+'</span><span class="cu">'+curImg(i,.5)+'</span></button>';}
   $("abcGrid").innerHTML=h;$("abcCur").innerHTML=curImg(abcI,.36);GUIDE("8");}
 function abcGo(i){abcI=(i+26)%26;[].forEach.call($("abcGrid").children,function(b,k){b.classList.toggle("on",k===abcI);});$("abcCur").innerHTML=curImg(abcI,.36);GUIDE("8");var c=$("c_8");c.getContext("2d").clearRect(0,0,c.width,c.height);}
