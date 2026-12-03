@@ -326,6 +326,8 @@ h3.dot{margin:10px 0 0;display:flex;align-items:center;gap:8px}h3.dot::before{co
 .wpad{position:relative;margin:0;border:1.5px solid var(--rule);border-radius:12px;background:var(--sheet);overflow:hidden;touch-action:none}
 .wpad svg.gd,.wpad canvas.ink{position:absolute;inset:0;width:100%;height:100%}
 .wpad svg.gd{color:var(--soft)}
+html.erasing canvas.ink{cursor:cell}
+.inktool button{white-space:nowrap}
 .wpad .er{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:.8rem;z-index:2}
 .wpad figcaption{position:absolute;left:8px;bottom:6px;font-size:.75rem;color:var(--soft);pointer-events:none}
 .count-box{display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -699,7 +701,7 @@ section{display:flex;flex-direction:column;gap:14px}
     <div class="seg eg-tab" id="egTab" role="group" aria-label="習字本單元">
       <button type="button" data-p="1">一、練歪蛋前的準備</button><button type="button" data-p="2">二、邊唸邊描歪蛋</button><button type="button" data-p="3">三、我會把歪蛋畫完</button><button type="button" data-p="4">四、點點連連畫歪蛋</button><button type="button" data-p="5">五、優雅地畫歪蛋</button><button type="button" data-p="6">六、臺灣雙語六線譜</button><button type="button" data-p="7">七、吐捲舌畫歪蛋</button><button type="button" data-p="8">英文 26 個字母</button><button type="button" data-p="9">臺灣雙語抄經典</button><button type="button" data-p="10">空白六線譜</button>
     </div>
-    <div class="row"><label class="sm">筆粗 <input type="range" id="egPen" min="2" max="10" value="4"></label><span class="sm">在灰色導引線上描，或照著示範在旁邊畫。每一格右上角都有擦子。</span></div>
+    <div class="row"><span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span><label class="sm">筆粗 <input type="range" id="egPen" min="2" max="10" value="4"></label><span class="sm">在灰色導引線上描，或照著示範在旁邊畫。寫錯一小段：切到「板擦」擦掉那一段；整格重來：按右上角「擦掉」。</span></div>
 
     <div class="eg-page card" data-p="1">
       <div class="eg-say"><span class="who dr">蕭博士</span>跟著蕭光頭一起畫一個大大的圓！<span class="who pg">我</span>我會畫一個大大的圓！</div>
@@ -814,6 +816,7 @@ section{display:flex;flex-direction:column;gap:14px}
     <div class="row">
       <button type="button" class="btn on" id="pShow">描紅：開</button>
       <button type="button" class="btn" id="pClear">全部擦掉</button>
+      <span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span>
       <label class="inl" for="pPen">筆粗 <input id="pPen" type="range" min="2" max="8" step="1" value="4"></label>
       <button type="button" class="btn pu" id="pPlay">▶ 依序播放（跟節拍器）</button>
       <button type="button" class="btn nv" id="pStop">■ 停止</button>
@@ -861,6 +864,7 @@ section{display:flex;flex-direction:column;gap:14px}
       <div class="row">
         <div class="seg" id="cvPadBy"><button type="button" data-by="row">寫這一列（同一個母音）</button><button type="button" data-by="col">寫這一欄（同一個頭子音）</button></div>
         <button type="button" class="btn on" id="cvShow">描紅：開</button>
+        <span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span>
         <button type="button" class="btn" id="cvClear">全部擦掉</button>
         <button type="button" class="btn pu" id="cvPadPlay">▶ 依序播放</button>
       </div>
@@ -879,7 +883,7 @@ section{display:flex;flex-direction:column;gap:14px}
         <button type="button" class="btn red" id="ppRnd">從這張表抽一個</button>
         <button type="button" class="btn pu" id="ppHear">🔊 聽音</button>
         <button type="button" class="btn" id="ppClr">全部擦掉</button>
-        <div class="seg" id="ppMode"><button type="button" data-m="blk">SoR專利注音</button><button type="button" data-m="hand">手寫</button></div>
+        <div class="seg" id="ppMode"><button type="button" data-m="blk">SoR專利注音</button><button type="button" data-m="hand">手寫</button></div><span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span>
       </div>
       <p class="hint" id="ppMsg2" style="margin-top:8px;color:var(--coral)"></p>
       <p class="hint" style="margin-top:8px">用「-」分隔音素，例如 r-ai-n、s-t-a_e-m-p（a_e 表示 a…e 一起算一個音素）。點積木依序放進格子，點已放的格子可以拿掉。</p>
@@ -1408,13 +1412,18 @@ function sizeInk(root){var cs=root.querySelectorAll("canvas.ink"),d=window.devic
     var x=cs[i].getContext("2d");x.setTransform(d,0,0,d,0,0);x.lineCap="round";x.lineJoin="round";}}
 function pt(cv,e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
 var ink=null;
+var inkTool="pen";
+function setInkTool(t){inkTool=t;[].forEach.call(document.querySelectorAll(".inktool button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-tool")===t);});
+  document.documentElement.classList.toggle("erasing",t==="erase");}
+document.addEventListener("click",function(e){var b=e.target.closest(".inktool button");if(b)setInkTool(b.getAttribute("data-tool"));});
 function bindInk(root,widthFn){
   root.addEventListener("pointerdown",function(e){var cv=e.target;if(!cv.classList||!cv.classList.contains("ink"))return;e.preventDefault();
     try{cv.setPointerCapture(e.pointerId);}catch(x){}
-    var cx=cv.getContext("2d");cx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#2f3340";cx.lineWidth=widthFn();
+    var cx=cv.getContext("2d"),er=inkTool==="erase";cx.globalCompositeOperation=er?"destination-out":"source-over";
+    cx.strokeStyle=er?"rgba(0,0,0,1)":(getComputedStyle(document.documentElement).getPropertyValue("--ink").trim()||"#2f3340");cx.lineWidth=er?Math.max(18,widthFn()*5):widthFn();cx.lineCap="round";cx.lineJoin="round";
     var p=pt(cv,e);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+0.1,p[1]);cx.stroke();ink={cv:cv,cx:cx};});
   root.addEventListener("pointermove",function(e){if(!ink||e.target!==ink.cv)return;e.preventDefault();var p=pt(ink.cv,e);ink.cx.lineTo(p[0],p[1]);ink.cx.stroke();});
-  ["pointerup","pointercancel"].forEach(function(k){root.addEventListener(k,function(){ink=null;});});}
+  ["pointerup","pointercancel"].forEach(function(k){root.addEventListener(k,function(){if(ink)ink.cx.globalCompositeOperation="source-over";ink=null;});});}
 bindInk($("pads"),function(){return +$("pPen").value;});
 
 /* ===== 聽音選字 ===== */
@@ -1478,7 +1487,7 @@ function boxRow(n,lets,row){var h='<div class="boxes">',j;
 function lchkMsg(){var ok=0,f=0,n=ppU.length;for(var i=0;i<n;i++){var v=(ppTx[i]||"").toLowerCase();if(v)f++;if(v===ppU[i].replace(/_/g,""))ok++;}
   return f<n?"還有 "+(n-f)+" 格字母沒打。":ok===n?"字母全對！":"對了 "+ok+"／"+n+" 格，紅框的按 ✕ 清掉再打一次。";}
 function inkSnap(){var o={};[].forEach.call($("pp").querySelectorAll("canvas.ink[data-ik]"),function(c){if(c.width&&c.dataset.used)o[c.dataset.ik]=c.toDataURL();});return o;}
-function inkRestore(o){[].forEach.call($("pp").querySelectorAll("canvas.ink[data-ik]"),function(c){var u=o[c.dataset.ik];if(!u)return;var im=new Image();im.onload=function(){var x=c.getContext("2d");x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(im,0,0,c.width,c.height);x.restore();c.dataset.used=1;};im.src=u;});}
+function inkRestore(o){[].forEach.call($("pp").querySelectorAll("canvas.ink[data-ik]"),function(c){var u=o[c.dataset.ik];if(!u)return;var im=new Image();im.onload=function(){var x=c.getContext("2d");x.save();x.globalCompositeOperation="source-over";x.setTransform(1,0,0,1,0,0);x.drawImage(im,0,0,c.width,c.height);x.restore();c.dataset.used=1;};im.src=u;});}
 function inkClear(c){var x=c.getContext("2d");x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.restore();delete c.dataset.used;}
 function chkMsg(){var r=slots.r1||[],ok=0,n=ppExp.length,filled=0;for(var i=0;i<n;i++){if(r[i])filled++;if(r[i]===ppExp[i])ok++;}
   return filled<n?"第一階段還有 "+(n-filled)+" 格沒放。":ok===n?"全對！":"對了 "+ok+"／"+n+" 格，紅框的再聽一次。";}
