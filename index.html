@@ -285,7 +285,6 @@ table.dc td.no{animation:dcShake .35s}
 table.dc input{width:92%;font:inherit;font-size:.8rem;border:0;border-bottom:1px dashed var(--rule);background:transparent;color:var(--ink);text-align:center;padding:2px;margin-bottom:6px}
 table.dc input::placeholder{color:var(--soft);opacity:.7}
 .dc-note{margin-top:10px;color:var(--soft)}
-@font-face{font-family:"Playwrite US Trad";src:url(fonts/playwrite-us-trad.woff2) format("woff2");font-weight:400;font-display:swap}
 .ribbon{background:var(--coral);color:var(--coral-ink);border-radius:14px;padding:14px 20px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
 .ribbon b{font-size:1.45rem;font-weight:900}.ribbon small{font-size:.95rem;font-weight:700;opacity:.92}
 .tag2{display:inline-block;background:var(--coral);color:var(--coral-ink);border-radius:10px;padding:6px 10px;font-weight:800;line-height:1.2}
@@ -340,9 +339,9 @@ h3.dot{margin:10px 0 0;display:flex;align-items:center;gap:8px}h3.dot::before{co
 @media (min-width:760px){.abc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .abc-card{display:grid;grid-template-columns:4.2em 1fr;align-items:center;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);padding:4px 10px;text-align:left}
 .abc-card .pr{font-family:var(--latin);font-size:1.5rem}
-.abc-card .cu{font-family:"Playwrite US Trad",cursive;font-size:1.45rem;color:var(--blue-ink);line-height:1.9}
+.abc-card .cu{display:flex;align-items:center;min-height:56px;background:#fbf8f1;border-radius:8px;padding:4px 8px}.cu img,.abc-cur img{display:block;height:auto;max-width:100%}
 .abc-card.on,.abc-card.play{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-bg)}
-.abc-cur{font-family:"Playwrite US Trad",cursive;font-size:1.5rem;min-width:3em;text-align:center}
+.abc-cur{display:inline-flex;align-items:center;justify-content:center;min-width:5em;min-height:48px;background:#fbf8f1;border-radius:8px;padding:2px 8px}
 @media (max-width:520px){.eg-2{grid-template-columns:1fr 1fr;gap:6px}.wbox{width:36px;height:46px}.wbox .ic{width:22px;height:22px}.who.pg{margin-left:0}}
 .tip{margin:0;display:flex;gap:8px;align-items:flex-start;background:var(--coral-bg);color:var(--ink,inherit);border-left:6px solid var(--coral);border-radius:10px;padding:10px 14px;font-weight:700;font-size:1rem;line-height:1.5}
 .hint{color:var(--soft);font-size:.88rem;margin:0;max-width:70ch}
@@ -1794,8 +1793,7 @@ function GUIDE(id){var g=$("g_"+id);if(!g)return;var vb="0 0 200 200",h=ARW;
   case"6a":vb="0 0 300 140";h+=staff(20,20,260,20)+E(150,70,8,16,38,'stroke="currentColor" stroke-width="2.6" opacity=".85"');break;
   case"6b":vb="0 0 600 470";for(var s3=0;s3<4;s3++){var y0=12+s3*115;h+=staff(10,y0,580,18);for(var k3=0;k3<20;k3++)h+=E(32+k3*28.5,y0+45,7.5,14.5,38,'stroke="currentColor" stroke-width="2" opacity=".28"');}break;
   case"7a":case"7b":case"7c":vb="0 0 800 200";h+=staff(10,20,780,30);for(var k4=0;k4<6;k4++)h+=E(55+k4*78,95,22,42,38,'stroke="currentColor" stroke-width="2.4" opacity=".3"');for(var k5=0;k5<6;k5++)h+=E(530+k5*42,125,10,20,38,'stroke="currentColor" stroke-width="2" opacity=".3"');break;
-  case"8":vb="0 0 720 300";h+=staff(10,30,700,48)+'<text x="40" y="'+(30+3*48)+'" font-family="Playwrite US Trad, cursive" font-size="150" fill="currentColor" opacity=".25">'+AZ.charAt(abcI)+AZ.charAt(abcI).toLowerCase()+'</text>'+
-     '<text x="380" y="'+(30+3*48)+'" font-family="Playwrite US Trad, cursive" font-size="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity=".4">'+AZ.charAt(abcI)+AZ.charAt(abcI).toLowerCase()+'</text>';break;}
+  case"8":vb="0 0 720 300";h+=staff(10,30,700,48)+curSvg(abcI,30,.28)+curSvg(abcI,375,.12);break;}
   g.setAttribute("viewBox",vb);g.innerHTML=h.split("#ah)").join("#ah_"+id+")").replace('id="ah"','id="ah_'+id+'"');}
 function drawEG(){[].forEach.call($("egTab").children,function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-p")===egP);});
   [].forEach.call(document.querySelectorAll(".eg-page"),function(p){p.hidden=+p.getAttribute("data-p")!==egP;});
@@ -1810,10 +1808,13 @@ window.addEventListener("resize",function(){if(mode==="abc"){var pg=document.que
 $("egCount").addEventListener("click",function(){stopAll();var S=$("egNums").querySelectorAll("span"),n=0,prev=null;
   var step=function(){if(prev)prev.classList.remove("on");if(n>=S.length){stopWU();return;}var el=S[n];tick(n%7===0);el.classList.add("on");prev=el;n++;};step();wuT=setInterval(step,60000/store.bpm);});
 $("egCountStop").addEventListener("click",stopWU);
-function drawABC(){var h="";for(var i=0;i<26;i++){var L=AZ.charAt(i);h+='<button type="button" class="abc-card'+(i===abcI?" on":"")+'" data-i="'+i+'" aria-label="字母 '+L+'"><span class="pr">'+L+L.toLowerCase()+'</span><span class="cu">'+L+L.toLowerCase()+'</span></button>';}
-  $("abcGrid").innerHTML=h;$("abcCur").textContent=AZ.charAt(abcI)+AZ.charAt(abcI).toLowerCase();GUIDE("8");
-  if(document.fonts&&document.fonts.load)document.fonts.load('40px "Playwrite US Trad"').then(function(){GUIDE("8");},function(){});}
-function abcGo(i){abcI=(i+26)%26;[].forEach.call($("abcGrid").children,function(b,k){b.classList.toggle("on",k===abcI);});$("abcCur").textContent=AZ.charAt(abcI)+AZ.charAt(abcI).toLowerCase();GUIDE("8");var c=$("c_8");c.getContext("2d").clearRect(0,0,c.width,c.height);}
+/* 臺灣雙語高山體：取自講義第 3 頁的手寫字母（img/cursive/A.png…Z.png，大寫＋小寫一張） */
+var CUR_WH=[[209,80],[204,80],[194,82],[224,85],[206,85],[229,131],[204,131],[235,86],[230,86],[204,139],[248,89],[259,87],[262,89],[212,71],[191,80],[186,123],[202,127],[200,76],[217,83],[223,85],[226,86],[230,88],[249,87],[219,86],[236,138],[225,143]];
+function curImg(i,k){var d=CUR_WH[i],L=AZ.charAt(i);return '<img src="img/cursive/'+L+'.png" width="'+Math.round(d[0]*k)+'" height="'+Math.round(d[1]*k)+'" alt="'+L+L.toLowerCase()+'（臺灣雙語高山體）" loading="lazy">';}
+function curSvg(i,x,op){var d=CUR_WH[i],k=Math.min(1.25,330/d[0]),base=30+3*48;return '<image href="img/cursive/'+AZ.charAt(i)+'.png" x="'+x+'" y="'+(base-74*k)+'" width="'+d[0]*k+'" height="'+d[1]*k+'" opacity="'+op+'"/>';}
+function drawABC(){var h="";for(var i=0;i<26;i++){var L=AZ.charAt(i);h+='<button type="button" class="abc-card'+(i===abcI?" on":"")+'" data-i="'+i+'" aria-label="字母 '+L+'"><span class="pr">'+L+L.toLowerCase()+'</span><span class="cu">'+curImg(i,.5)+'</span></button>';}
+  $("abcGrid").innerHTML=h;$("abcCur").innerHTML=curImg(abcI,.36);GUIDE("8");}
+function abcGo(i){abcI=(i+26)%26;[].forEach.call($("abcGrid").children,function(b,k){b.classList.toggle("on",k===abcI);});$("abcCur").innerHTML=curImg(abcI,.36);GUIDE("8");var c=$("c_8");c.getContext("2d").clearRect(0,0,c.width,c.height);}
 $("abcGrid").addEventListener("click",function(e){var b=e.target.closest(".abc-card");if(!b)return;stopAll();abcGo(+b.getAttribute("data-i"));speak(AZ.charAt(abcI),"abc");});
 $("abcPrev").addEventListener("click",function(){abcGo(abcI-1);});$("abcNext").addEventListener("click",function(){abcGo(abcI+1);});
 $("abcSay").addEventListener("click",function(){stopAll();speak(AZ.charAt(abcI),"abc");});
