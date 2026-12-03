@@ -315,7 +315,7 @@ h3.dot{margin:10px 0 0;display:flex;align-items:center;gap:8px}h3.dot::before{co
 .wd-row{grid-column:1/-1;text-align:right;font-size:.75rem;color:var(--soft);font-weight:700;border-bottom:1px solid var(--rule);margin-bottom:4px}
 .egg-cover{background:#cdb98f;color:#2f2a20;border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .egg-cover small{font-weight:700}.egg-cover b{font-size:1.4rem;background:#fff;color:#2f2a20;padding:2px 14px;border-radius:4px}
-.eg-tab{margin:12px 0;flex-wrap:wrap}
+body:has(#pbar:not([hidden])){padding-bottom:96px}
 .eg-vid summary{cursor:pointer;padding:4px 0}.eg-vid .video{margin-top:10px}
 .eg-page{margin-top:12px;display:flex;flex-direction:column;gap:12px}
 .eg-motto{text-align:center;font-size:1.15rem;font-weight:700;letter-spacing:.15em;margin:0}
@@ -331,6 +331,9 @@ html.erasing canvas.ink{cursor:cell}
 .inktool button{white-space:nowrap}
 .wpad .er{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:.8rem;z-index:2}
 .wpad figcaption{position:absolute;left:8px;bottom:6px;font-size:.75rem;color:var(--soft);pointer-events:none}
+.wpad:has(>figcaption){padding-bottom:22px;box-sizing:content-box}
+.wpad:has(>figcaption) svg.gd,.wpad:has(>figcaption) canvas.ink{bottom:auto;height:calc(100% - 22px)}
+.wpad>figcaption{left:10px;right:10px;bottom:3px;line-height:1.3}
 .count-box{display:flex;flex-direction:column;gap:8px;align-items:center}
 .nums{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:1.4rem;font-weight:900}
 .nums span{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--rule2);color:var(--soft)}
@@ -351,6 +354,8 @@ html.erasing canvas.ink{cursor:cell}
 .tip{margin:0;display:flex;gap:8px;align-items:flex-start;background:var(--coral-bg);color:var(--ink,inherit);border-left:6px solid var(--coral);border-radius:10px;padding:10px 14px;font-weight:700;font-size:1rem;line-height:1.5}
 .hint{color:var(--soft);font-size:.88rem;margin:0;max-width:70ch}
 .seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--sheet)}
+.seg.eg-tab{display:flex;flex-wrap:wrap;border-radius:18px}.seg.eg-tab>button{flex:1 1 auto}
+@media (max-width:640px){.seg{border-radius:16px;flex-wrap:wrap;max-width:100%}.seg>button{flex:1 1 auto}}
 .seg button{border:0;background:none;padding:4px 12px;font-size:.88rem;color:var(--soft)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 label.inl{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--soft)}
@@ -783,7 +788,8 @@ section{display:flex;flex-direction:column;gap:14px}
       <div class="abc-grid" id="abcGrid"></div>
       <h3>字母習字板</h3>
       <div class="row"><button type="button" class="btn" id="abcPrev">‹ 上一個</button><b id="abcCur" class="abc-cur">Aa</b><button type="button" class="btn" id="abcNext">下一個 ›</button><button type="button" class="btn" id="abcSay">🔊 唸</button></div>
-      <figure class="wpad" style="aspect-ratio:1120/290"><svg class="gd" id="g_8" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8"></canvas><button type="button" class="btn er" data-er="c_8">🧽 擦掉</button><figcaption>學而時習字六線譜：紅線是基線。左邊看示範，右邊照淡色字描，再自己寫</figcaption></figure>
+      <figure class="wpad" style="aspect-ratio:1120/290"><svg class="gd" id="g_8" preserveAspectRatio="xMidYMid meet"></svg><canvas class="ink" id="c_8"></canvas><button type="button" class="btn er" data-er="c_8">🧽 擦掉</button><figcaption>左邊看示範，右邊描，再自己寫</figcaption></figure>
+      <p class="sm">學而時習字六線譜：紅線是基線，大寫頂到最上面那條線。</p>
     </div>
     <div class="eg-page card" data-p="9" hidden>
       <h3>臺灣雙語抄經典</h3>
