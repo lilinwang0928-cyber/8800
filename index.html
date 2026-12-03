@@ -244,6 +244,12 @@ nav.modes button[aria-pressed="true"]{background:var(--coral);border-color:var(-
 .pb-dot{width:9px;height:9px;border-radius:50%;background:var(--rule);flex:none;align-self:center}
 .pbar.on .pb-dot{background:var(--coral);animation:pbBlink 1s infinite}
 @keyframes pbBlink{50%{opacity:.25}}
+.btn.voice[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.pb-tch{border:1.5px solid var(--coral)!important;color:var(--coral)}
+.tpan{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px);z-index:51;width:min(560px,calc(100% - 20px));background:var(--sheet);color:var(--ink);border:1.5px solid var(--coral);border-radius:16px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.tpan .tp-h{display:flex;align-items:center;gap:10px}.tpan .tp-h #tpWord{font-family:var(--latin);font-size:1.25rem;font-weight:700;color:var(--coral);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tpan .tp-b,.tpan .tp-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.tpan .tp-f{border-top:1px solid var(--rule);padding-top:8px;font-size:.9rem;color:var(--soft)}.tpan .tp-f span{margin-right:auto}
+.tpan .hint{margin:6px 0 0}
 .pbar button{border-radius:999px;font-weight:700;white-space:nowrap;cursor:pointer;line-height:1.2}
 .pb-main{background:var(--coral);border:1.5px solid var(--coral);color:var(--coral-ink);padding:8px 16px;font-size:1rem;min-width:88px}
 .pb-btn{background:none;border:1.5px solid var(--rule);color:var(--ink);padding:7px 11px;font-size:.9rem}
@@ -505,7 +511,7 @@ section{display:flex;flex-direction:column;gap:14px}
   <header class="top">
     <img class="hero" src="img/header.webp" srcset="img/header-800.webp 600w, img/header.webp 1000w" sizes="(max-width:700px) 100vw, 360px" width="1000" height="1000" alt="大小安迪哥陪你練 PA">
     <div class="ttl">
-      <div class="appline"><img class="appicon" src="img/icon-192.png" width="56" height="56" alt=""><span class="sm">SoR 美語・PA ⇄ Phonics</span><button type="button" class="btn streak" id="streakBtn" title="每日打卡">🔥 <b id="streakN">0</b> 天<i id="streakDot" aria-label="今天還沒打卡"></i></button><button type="button" class="btn theme" id="themeBtn" aria-pressed="false" title="切換深色／淺色版面">🌙 深色</button><button type="button" class="btn reload" id="reloadBtn" onclick="location.reload()" title="重新整理頁面">↻ 重新整理</button></div>
+      <div class="appline"><img class="appicon" src="img/icon-192.png" width="56" height="56" alt=""><span class="sm">SoR 美語・PA ⇄ Phonics</span><button type="button" class="btn streak" id="streakBtn" title="每日打卡">🔥 <b id="streakN">0</b> 天<i id="streakDot" aria-label="今天還沒打卡"></i></button><button type="button" class="btn theme" id="themeBtn" aria-pressed="false" title="切換深色／淺色版面">🌙 深色</button><button type="button" class="btn voice" id="voiceBtn" aria-pressed="false" title="切換英文語音：AI 語音／老師真人錄音">🤖 AI 語音</button><button type="button" class="btn reload" id="reloadBtn" onclick="location.reload()" title="重新整理頁面">↻ 重新整理</button></div>
       <h1><em>8800 音</em>音節表互動學習單</h1>
       <p class="lede">8800 音 20 張表（頭子音 × 母音 × 20 個尾子音）＋ 140／280 音。點格子聽示範、跟著節拍器唸、錄下自己的聲音比一比，再動手寫。</p>
       <div class="legend"><b class="sm">SoR專利注音：</b>
@@ -1065,12 +1071,20 @@ section{display:flex;flex-direction:column;gap:14px}
     <button type="button" class="pb-main" id="pbMain" aria-label="暫停">⏸ 暫停</button>
     <button type="button" class="pb-btn" id="pbAgain" aria-label="重播">↻ 重播</button>
     <button type="button" class="pb-btn" id="pbStop" aria-label="停止">■ 停止</button>
+    <button type="button" class="pb-btn pb-tch" id="pbTch" hidden aria-label="為這個音錄老師版">🎙 老師錄</button>
     <button type="button" class="pb-x" id="pbClose" aria-label="關閉播放列">✕</button>
+  </div>
+  <div class="tpan" id="tpan" hidden role="dialog" aria-label="老師錄音">
+    <div class="tp-h"><b>👩‍🏫 老師錄音</b><span id="tpWord">—</span><button type="button" class="pb-x" id="tpClose" aria-label="關閉">✕</button></div>
+    <div class="tp-b"><button type="button" class="btn red" id="tpRec">🎙 開始錄音</button><button type="button" class="btn" id="tpPlay" disabled>▶ 試聽</button><button type="button" class="btn" id="tpAI">🤖 聽 AI 版</button><button type="button" class="btn" id="tpDel" disabled>🗑 刪除</button></div>
+    <p class="hint" id="tpMsg">先點任何一格聽到要錄的音，再按「開始錄音」。錄完自動剪掉前後空白。</p>
+    <div class="tp-f"><span id="tpCount">已錄 0 個</span><button type="button" class="btn" id="tpExp">⬇ 匯出錄音</button><label class="btn" for="tpImp">⬆ 匯入錄音</label><input type="file" id="tpImp" accept=".json,application/json" hidden></div>
   </div>
   <footer>
     <div>
       <p style="margin:0 0 4px"><b>SoR專利注音</b>出自蕭博士 SoR 專利雙語音標（2024 年 4 月獲經濟部智慧財產局發明專利）。</p>
       <p style="margin:0">示範錄音依音素合成（例如 ast＝/æ/＋/s/＋/t/），假字照拼讀規則唸。錄音回放只存在目前頁面，重新整理就會清除。</p>
+      <p style="margin:4px 0 0">頁首「🤖 AI 語音／👩‍🏫 老師錄音」可切換示範聲音。老師錄音逐格錄製，只存在這台裝置的瀏覽器；換電腦或換瀏覽器時，請用播放列「🎙 老師錄」裡的匯出／匯入。</p>
     </div>
     <div class="links">
       <a href="https://www.milinguall.com/" target="_blank" rel="noopener">SoR 官網 ↗</a>
@@ -1132,7 +1146,7 @@ function seqHTML(us,noneLabel){if(!us.length)return noneLabel?'<span class="us">
   return '<span class="us">'+us.map(unitHTML).join("")+'</span>';}
 
 /* ===== 儲存（沿用舊版 key，學生進度不會遺失） ===== */
-var KEY="sor8800-v1",store={wu:{},dc:{read:{},mean:{}},ci:{},act:{},cueS:true,cueV:true,fix:{},read:{},star:{},sheet:0,rate:0.8,bpm:56,disp:"txt",step:0};
+var KEY="sor8800-v1",store={wu:{},dc:{read:{},mean:{}},ci:{},act:{},cueS:true,cueV:true,fix:{},read:{},star:{},sheet:0,rate:0.8,bpm:56,disp:"txt",step:0,voice:"ai"};
 try{var raw=localStorage.getItem(KEY);if(raw){var ob=JSON.parse(raw);if(ob&&typeof ob==="object"){for(var kk in store)if(ob[kk]!=null)store[kk]=ob[kk];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 function bag(kind,id){return store[kind][id]||(store[kind][id]={});}
@@ -1171,7 +1185,7 @@ function pbSync(){var bar=$("pbar");if(!bar||!PB.last)return;
   var playing=!PB.paused&&(!!curSrc||!!sq||!!timer);
   if(playing)PB.closed=false;bar.hidden=PB.closed;bar.classList.toggle("on",playing);
   $("pbWord").textContent=PB.last.sid==="ph"?(LBL[PB.last.t]||"").replace("字尾 ","")+"（SoR專利注音）":pbLabel(PB.last.t);
-  $("pbInfo").textContent=(sq||timer||PB.sq||(PB.paused&&PB.gstep))?"連續播放・"+store.bpm+" BPM":(PB.last.slow?"清晰跟讀 85%":"100%");
+  $("pbInfo").textContent=((sq||timer||PB.sq||(PB.paused&&PB.gstep))?"連續播放・"+store.bpm+" BPM":(PB.last.slow&&!PB.last.tch?"清晰跟讀 85%":"100%"))+(store.voice==="tch"?(PB.last.tch?"・老師錄音":"・尚未錄，播 AI"):"");
   var M=$("pbMain");if(PB.paused){M.textContent="▶ 繼續";M.setAttribute("aria-label","繼續播放");}
   else if(playing){M.textContent="⏸ 暫停";M.setAttribute("aria-label","暫停");}
   else{M.textContent="▶ 播放";M.setAttribute("aria-label","再播一次");}}
@@ -1191,10 +1205,71 @@ function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];if(!m)return false;
   try{if(curSrc)curSrc.stop();}catch(e){}
   var c=ac(),src=c.createBufferSource();src.buffer=a.buf;src.connect(c.destination);src.start(0,m[0],m[1]);curSrc=src;actAdd("l");src.onended=function(){if(curSrc===src){curSrc=null;pbSync();}};pbSync();return m[1];}
 function sheetOf(t){for(var i=0;i<SH.length;i++){var s=sheet(i);var cs=codas(s);for(var j=0;j<ONS.length;j++)for(var k=0;k<cs.length;k++)if(word(s,ONS[j][0],cs[k])===t)return s.id;}return null;}
-function speak(t,sid,slow,cb){sid=sid||sheet(cur).id;var S=slow?"s":"";PB.last={t:t,sid:sid,slow:!!slow};PB.paused=false;
+function speak(t,sid,slow,cb){sid=sid||sheet(cur).id;var S=slow?"s":"";PB.last={t:t,sid:sid,slow:!!slow,tch:false};PB.paused=false;tpSync();
+  if(store.voice==="tch"&&TCH.has(tKey(sid,t))){PB.last.tch=true;tPlay(tKey(sid,t),function(d){if(d){if(cb)cb(d);}else speakAI(t,sid,slow,cb);});return;}
+  speakAI(t,sid,slow,cb);}
+function speakAI(t,sid,slow,cb){var S=slow?"s":"";
   var go=function(a){var d=playClip(a,t);if(d){if(cb)cb(d);return true;}return false;};
   loadAudio(sid+S,function(a){if(go(a))return;var o=sheetOf(t);if(o&&o!==sid)loadAudio(o+S,function(b){if(!go(b))noClip(t);});else noClip(t);});}
 function noClip(t){var m=$("ppMsg2");if(mode==="pp"&&m)m.textContent="「"+t+"」不在 8800 音表裡，沒有錄音。請用「從這張表抽一個」練習。";}
+/* ===== 老師真人錄音（存在這台裝置的瀏覽器 IndexedDB） ===== */
+var TCH=new Set(),TBUF={},tDB=null,tRecr=null;
+function tKey(sid,t){return String(sid).replace(/s$/,"")+":"+t;}
+function tOpen(cb){if(tDB)return cb(tDB);try{var q=indexedDB.open("sor8800-teacher",1);q.onupgradeneeded=function(){q.result.createObjectStore("r");};
+  q.onsuccess=function(){tDB=q.result;cb(tDB);};q.onerror=function(){cb(null);};}catch(e){cb(null);}}
+function tTx(mode,fn,done){tOpen(function(db){if(!db){if(done)done(null);return;}try{var tx=db.transaction("r",mode),st=tx.objectStore("r"),r=fn(st);tx.oncomplete=function(){if(done)done(r&&r.result);};tx.onerror=function(){if(done)done(null);};}catch(e){if(done)done(null);}});}
+function tLoadKeys(){tTx("readonly",function(st){return st.getAllKeys();},function(ks){TCH=new Set(ks||[]);tpSync();});}
+function tGet(k,cb){tTx("readonly",function(st){return st.get(k);},cb);}
+function tPlay(k,cb){var run=function(buf){if(!buf){cb(0);return;}try{if(curSrc)curSrc.stop();}catch(e){}
+    var c=ac(),src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0);curSrc=src;actAdd("l");
+    src.onended=function(){if(curSrc===src){curSrc=null;pbSync();}};pbSync();cb(buf.duration);};
+  if(TBUF[k])return run(TBUF[k]);
+  tGet(k,function(b){if(!b)return run(null);b.arrayBuffer().then(function(ab){ac().decodeAudioData(ab,function(buf){TBUF[k]=buf;run(buf);},function(){run(null);});},function(){run(null);});});}
+function tTrim(buf){var d=buf.getChannelData(0),sr=buf.sampleRate,w=Math.floor(sr*.01),n=Math.floor(d.length/w),r=[],mx=0,i,j;
+  for(i=0;i<n;i++){var e=0;for(j=i*w;j<(i+1)*w;j++)e+=d[j]*d[j];e=Math.sqrt(e/w);r.push(e);if(e>mx)mx=e;}
+  var th=mx*.06,a=0,b=n-1;while(a<n&&r[a]<th)a++;while(b>a&&r[b]<th)b--;
+  a=Math.max(0,a*w-Math.floor(sr*.03));b=Math.min(d.length,(b+1)*w+Math.floor(sr*.08));
+  var y=new Float32Array(b-a),pk=0;for(i=0;i<y.length;i++){y[i]=d[a+i];if(Math.abs(y[i])>pk)pk=Math.abs(y[i]);}
+  var g=pk>0?Math.min(4,.9/pk):1,f=Math.floor(sr*.008);for(i=0;i<y.length;i++){y[i]*=g;if(i<f)y[i]*=i/f;if(i>y.length-f)y[i]*=(y.length-i)/f;}
+  return tWav(y,sr);}
+function tWav(y,sr){var n=y.length,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),ws=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,"RIFF");v.setUint32(4,36+n*2,true);ws(8,"WAVE");ws(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,y[i]))*32767,true);return new Blob([ab],{type:"audio/wav"});}
+function tLabel(L){return L.sid==="ph"?(LBL[L.t]||L.t).replace("字尾 ","")+"（SoR專利注音）":pbLabel(L.t);}
+function tpSync(){var on=store.voice==="tch",b=$("voiceBtn");if(!b)return;b.setAttribute("aria-pressed",on);b.textContent=on?"👩‍🏫 老師錄音":"🤖 AI 語音";
+  $("pbTch").hidden=!on;if(!on)$("tpan").hidden=true;$("tpCount").textContent="已錄 "+TCH.size+" 個";
+  var L=PB.last,k=L&&tKey(L.sid,L.t);$("tpWord").textContent=L?tLabel(L):"—";$("tpPlay").disabled=$("tpDel").disabled=!(k&&TCH.has(k));$("tpAI").disabled=$("tpRec").disabled=!L;
+  if(!tRecr&&L)$("tpMsg").textContent=TCH.has(k)?"這個音已有老師錄音。要重錄就再按「開始錄音」。":"這個音還沒錄，目前播的是 AI 語音。";}
+$("voiceBtn").addEventListener("click",function(){store.voice=store.voice==="tch"?"ai":"tch";save();stopAll();tpSync();pbSync();
+  if(store.voice==="tch"&&!TCH.size){$("tpan").hidden=false;}});
+$("pbTch").addEventListener("click",function(){$("tpan").hidden=!$("tpan").hidden;tpSync();});
+$("tpClose").addEventListener("click",function(){$("tpan").hidden=true;});
+$("tpAI").addEventListener("click",function(){var L=PB.last;if(L){stopAll();speakAI(L.t,L.sid,false);}});
+$("tpPlay").addEventListener("click",function(){var L=PB.last;if(L){stopAll();tPlay(tKey(L.sid,L.t),function(){});}});
+$("tpDel").addEventListener("click",function(){var L=PB.last;if(!L)return;var k=tKey(L.sid,L.t);tTx("readwrite",function(st){return st.delete(k);},function(){TCH.delete(k);delete TBUF[k];tpSync();$("tpMsg").textContent="已刪除，這個音改回播 AI 語音。";});});
+$("tpRec").addEventListener("click",function(){var btn=this,L=PB.last;if(!L)return;var k=tKey(L.sid,L.t);
+  if(tRecr){try{tRecr.stop();}catch(e){}return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){$("tpMsg").textContent="這個瀏覽器不能錄音。請用 Chrome、Edge 或 Safari 開啟。";return;}
+  stopAll();navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(st){var ch=[];tRecr=new MediaRecorder(st);
+    tRecr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
+    tRecr.onstop=function(){st.getTracks().forEach(function(t){t.stop();});var raw=new Blob(ch,{type:tRecr.mimeType||"audio/webm"});tRecr=null;btn.textContent="🎙 開始錄音";btn.classList.remove("recon");
+      raw.arrayBuffer().then(function(ab){ac().decodeAudioData(ab,function(buf){var w=tTrim(buf);
+        tTx("readwrite",function(s2){return s2.put(w,k);},function(){TCH.add(k);delete TBUF[k];tpSync();$("tpMsg").textContent="存好了！之後點這一格就會播老師的聲音。";tPlay(k,function(){});});},
+        function(){$("tpMsg").textContent="這段錄音讀不出來，請再錄一次。";});});};
+    tRecr.start();btn.textContent="⏹ 停止錄音";btn.classList.add("recon");$("tpMsg").textContent="錄音中…唸完按停止（最長 4 秒）。";
+    setTimeout(function(){if(tRecr&&tRecr.state==="recording")tRecr.stop();},4000);
+  },function(){$("tpMsg").textContent="沒有取得麥克風權限。請在網址列旁允許使用麥克風。";});});
+$("tpExp").addEventListener("click",function(){var ks=Array.from(TCH);if(!ks.length){$("tpMsg").textContent="還沒有任何老師錄音可以匯出。";return;}
+  var out={app:"sor8800-teacher",v:1,items:{}},left=ks.length;
+  ks.forEach(function(k){tGet(k,function(b){var fr=new FileReader();fr.onload=function(){out.items[k]=fr.result;if(--left===0){
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="8800音_老師錄音_"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+    $("tpMsg").textContent="已匯出 "+ks.length+" 個錄音。換電腦時用「匯入錄音」放回來。";}};fr.readAsDataURL(b);});});});
+$("tpImp").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;f.text().then(function(tx){var o;try{o=JSON.parse(tx);}catch(e){}
+  if(!o||o.app!=="sor8800-teacher"){$("tpMsg").textContent="這不是 8800 音的老師錄音檔。";return;}
+  var ks=Object.keys(o.items),n=0;Promise.all(ks.map(function(k){return fetch(o.items[k]).then(function(r){return r.blob();}).then(function(b){return new Promise(function(res){tTx("readwrite",function(st){return st.put(b,k);},function(){TCH.add(k);delete TBUF[k];n++;res();});});});}))
+    .then(function(){tpSync();$("tpMsg").textContent="匯入完成："+n+" 個錄音。";});});});
+tLoadKeys();
 function stopClip(){try{if(curSrc)curSrc.stop();}catch(e){}curSrc=null;}
 if(synth){pickVoice();if("onvoiceschanged" in synth)synth.onvoiceschanged=pickVoice;}
 
