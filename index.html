@@ -354,7 +354,8 @@ html.erasing canvas.ink{cursor:cell}
 .tip{margin:0;display:flex;gap:8px;align-items:flex-start;background:var(--coral-bg);color:var(--ink,inherit);border-left:6px solid var(--coral);border-radius:10px;padding:10px 14px;font-weight:700;font-size:1rem;line-height:1.5}
 .hint{color:var(--soft);font-size:.88rem;margin:0;max-width:70ch}
 .seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--sheet)}
-.seg.eg-tab{display:flex;flex-wrap:wrap;border-radius:18px}.seg.eg-tab>button{flex:1 1 auto}
+.seg.eg-tab{display:grid;grid-template-columns:repeat(5,1fr);border-radius:18px}.seg.eg-tab>button{text-align:left;padding-left:16px;white-space:nowrap}
+@media (max-width:900px){.seg.eg-tab{grid-template-columns:repeat(2,1fr)}.seg.eg-tab>button{padding-left:12px;padding-right:6px}}
 @media (max-width:640px){.seg{border-radius:16px;flex-wrap:wrap;max-width:100%}.seg>button{flex:1 1 auto}}
 .seg button{border:0;background:none;padding:4px 12px;font-size:.88rem;color:var(--soft)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -713,7 +714,7 @@ section{display:flex;flex-direction:column;gap:14px}
       <p class="sm"><a href="https://youtu.be/bUUHsJTvf38" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p>
     </details>
     <div class="seg eg-tab" id="egTab" role="group" aria-label="習字本單元">
-      <button type="button" data-p="1">一、練歪蛋前的準備</button><button type="button" data-p="2">二、邊唸邊描歪蛋</button><button type="button" data-p="3">三、我會把歪蛋畫完</button><button type="button" data-p="4">四、點點連連畫歪蛋</button><button type="button" data-p="5">五、優雅地畫歪蛋</button><button type="button" data-p="6">六、臺灣雙語六線譜</button><button type="button" data-p="7">七、吐捲舌畫歪蛋</button><button type="button" data-p="8">英文 26 個字母</button><button type="button" data-p="9">臺灣雙語抄經典</button><button type="button" data-p="10">空白六線譜</button>
+      <button type="button" data-p="1">一、練歪蛋前的準備</button><button type="button" data-p="2">二、邊唸邊描歪蛋</button><button type="button" data-p="3">三、我會把歪蛋畫完</button><button type="button" data-p="4">四、點點連連畫歪蛋</button><button type="button" data-p="5">五、優雅地畫歪蛋</button><button type="button" data-p="6">六、臺灣雙語六線譜</button><button type="button" data-p="7">七、吐捲舌畫歪蛋</button><button type="button" data-p="8">八、英文 26 個字母</button><button type="button" data-p="9">九、臺灣雙語抄經典</button><button type="button" data-p="10">十、空白六線譜</button>
     </div>
     <div class="row"><span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span><label class="sm">筆粗 <input type="range" id="egPen" min="2" max="10" value="4"></label><span class="sm">在灰色導引線上描，或照著示範在旁邊畫。寫錯一小段：切到「板擦」擦掉那一段；整格重來：按右上角「擦掉」。</span></div>
 
