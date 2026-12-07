@@ -854,7 +854,7 @@ section{display:flex;flex-direction:column;gap:14px}
       <figure class="wpad" style="aspect-ratio:1480/270"><svg class="gd" id="g_11k" preserveAspectRatio="xMidYMid meet" role="img" aria-label="p 加 r 加 a 加 y 等於 pray，高山體"></svg><figcaption>拆開看：p ＋ r ＋ a ＋ y ＝ pray</figcaption></figure>
       <ol class="sm wd-tips">
         <li><b>p → r</b>：p 的收筆往右上斜，直接變成 r 的起筆，筆不離紙。</li>
-        <li><b>r → a</b>：r 的尾巴停在中線（基線上面那條），順著弧線越過 a 的頭，再逆時針畫 a 的歪蛋。</li>
+        <li><b>r → a</b>：跟「九、臺灣雙語抄經典」rain 的 ra 一樣——r 的尾巴先落到基線，再斜斜往右上直接爬到 a 的頭頂，接著逆時針畫 a 的歪蛋。</li>
         <li><b>a → y</b>：a 的收筆往右上到中線，轉下來就是 y 的第一筆；y 的長尾巴往下穿過基線，到最下面那條線再繞回來。</li>
       </ol>
       <p class="sm">先看示範、再照淡色字描、最後自己寫。慢慢寫，筆畫連起來。</p>
@@ -2032,7 +2032,7 @@ function staff6(x,y,w,g,hdr){var h='',i,yy;
   var mx=x-g*.95,my=y+3*g,u=g*.34,loop=function(dx,col){return '<path d="M'+(mx+dx)+' '+my+'c'+u*.9+' '+(-u*.2)+' '+u*1.1+' '+(-u*1.5)+' '+u*.35+' '+(-u*1.6)+'s'+(-u*.6)+' '+u*1.2+' '+u*.15+' '+u*1.6+'" fill="none" stroke="'+col+'" stroke-width="'+Math.max(1.6,g*.07)+'" stroke-linecap="round"/>';};
   h+=loop(0,"#e08a8a")+loop(u*.75,"#8aa6d6");return h;}
 /* 高山體單字：由 26 個字母的小寫（l_p.png…）連寫而成的整字圖 w_pray.png；[寬,高,基線]，u＝一格線距的原圖像素 */
-var CWL={p:[68,70,25],r:[64,30,26],a:[45,28,24],y:[67,72,25]},CWD={pray:{w:202,h:77,base:28,u:23}};
+var CWL={p:[68,70,25],r:[64,30,26],a:[45,28,24],y:[67,72,25]},CWD={pray:{w:171,h:75,base:28,u:23}};
 function wordSvg(w,x,base,g,op){var m=CWD[w],sc=g/m.u;return '<image href="img/cursive/w_'+w+'.png" x="'+x+'" y="'+(base-m.base*sc)+'" width="'+m.w*sc+'" height="'+m.h*sc+'" opacity="'+op+'"/>';}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-wd],[data-wl]");if(!b)return;stopAll();
   if(b.hasAttribute("data-wd"))speak(b.getAttribute("data-wd"),"wd",b.hasAttribute("data-slow"));else speak(b.getAttribute("data-wl"),"abc");});
