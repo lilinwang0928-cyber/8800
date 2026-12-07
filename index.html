@@ -977,8 +977,13 @@ section{display:flex;flex-direction:column;gap:14px}
     <div class="seg rec-ver" id="recVer" role="group" aria-label="版本"><button type="button" data-v="B">基礎版</button><button type="button" data-v="A">進階版</button></div>
     <div class="seg rec-pg" id="recPg" role="group" aria-label="練習頁"></div>
     <div class="card rec-how">
+      <div class="row" style="gap:10px 16px;margin-bottom:8px">
+        <div class="bpm" id="recBpm"></div>
+        <div class="cue" role="group" aria-label="節拍提示"><span class="sm">節拍提示</span><button type="button" data-cue="sound">🔊 聲音</button><button type="button" data-cue="visual">💡 視覺</button></div>
+        <span class="lamp" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
       <p><b>怎麼練：</b>每一格先看紅色母音，再頭子音＋母音＋尾子音一口氣拼出來。按「⏱ 開始計時」從第 1 格讀到最後一格，讀完按「完成」，秒數和日期會自動記到下一欄；每張表練 3 次，看看秒數有沒有變少。</p>
-      <p class="sm">點任何一格可以聽示範（照假字規則唸）。「全表橫唸」一列一列由左到右，「全表直唸」一欄一欄由上到下；可選順著唸、倒車唸（從最後一格往回）或來回唸（唸完再倒車回來），跟著節拍器速度。<span id="recNoAu"></span></p>
+      <p class="sm">點任何一格可以聽示範（照假字規則唸）。「全表橫唸」一列一列由左到右，「全表直唸」一欄一欄由上到下；可選順著唸、倒車唸（從最後一格往回）或來回唸（唸完再倒車回來），跟著節拍器速度。節拍提示可以開或關：🔊 聲音是每拍「滴」一聲，💡 視覺是四顆燈輪流亮。<span id="recNoAu"></span></p>
     </div>
     <div id="recBody"></div>
   </section>
@@ -1794,7 +1799,10 @@ function recHTML(w){var m=/^([^aeiou]*)([aeiou]+)(.*)$/.exec(w);if(!m)return esc
 function recPages(){return recV==="B"?REC.B.map(function(p,i){return ("0"+(i+1)).slice(-2)+"　"+p.v.replace("_","_")+" ×20 尾子音";}):REC_AK.map(function(k){return (k.charAt(0)==="S"?"":k+"　")+REC_AT[k];});}
 function recGrids(){if(recV==="B"){var pg=REC.B[recP];return pg.g.map(function(ws,gi){return {id:"B"+("0"+(recP+1)).slice(-2)+"-"+gi,n:6,w:ws,t:REC_G[gi].join(", ")+'　×　<em>'+pg.v+"</em>　× 20 尾子音"};});}
   var k=REC_AK[recP],ws=REC.A[k];return [{id:"A"+k,n:ws.length===100?10:5,w:ws,t:REC_AT[k]}];}
-function drawRec(){var B=recBag();recV=B.v||"B";recP=Math.min((B.p[recV]||0),recPages().length-1);
+function drawRecBpm(){$("recBpm").innerHTML=[56,64,72,88,96].map(function(b){return '<button type="button" data-b="'+b+'" aria-pressed="'+(store.bpm===b)+'">'+b+'<small>BPM</small></button>';}).join("");drawCue();}
+$("recBpm").addEventListener("click",function(e){var b=e.target.closest("button[data-b]");if(!b)return;store.bpm=+b.getAttribute("data-b");save();drawRecBpm();drawBpm();
+  if(sq&&sq.t&&sq.step){clearInterval(sq.t);sq.t=setInterval(sq.step,60000/store.bpm);}});
+function drawRec(){var B=recBag();drawRecBpm();recV=B.v||"B";recP=Math.min((B.p[recV]||0),recPages().length-1);
   [].forEach.call($("recVer").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===recV);});
   $("recCoverImg").src=recV==="B"?"img/rec/head-basic.jpg":"img/rec/head-adv.jpg";
   $("recPg").innerHTML=recPages().map(function(t,i){return '<button type="button" data-p="'+i+'" aria-pressed="'+(i===recP)+'">'+esc(t)+"</button>";}).join("");
