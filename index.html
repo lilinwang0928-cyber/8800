@@ -272,6 +272,7 @@ body{padding-bottom:84px}
 .rec-log span{color:var(--soft)}
 .rec-log input{font:inherit;font-size:.9rem;width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:3px 6px;text-align:center}
 .rec-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.seg.rec-dir button{padding:6px 10px;font-size:.88rem}
 .rec-clock{font-family:var(--latin);font-variant-numeric:tabular-nums;font-size:1.3rem;font-weight:800;min-width:4.5em}
 .rec-clock.run{color:var(--coral)}
 .rec-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -978,7 +979,7 @@ section{display:flex;flex-direction:column;gap:14px}
     <div class="seg rec-pg" id="recPg" role="group" aria-label="練習頁"></div>
     <div class="card rec-how">
       <p><b>怎麼練：</b>每一格先看紅色母音，再頭子音＋母音＋尾子音一口氣拼出來。按「⏱ 開始計時」從第 1 格讀到最後一格，讀完按「完成」，秒數和日期會自動記到下一欄；每張表練 3 次，看看秒數有沒有變少。</p>
-      <p class="sm">點任何一格可以聽示範（照假字規則唸）。<span id="recNoAu"></span></p>
+      <p class="sm">點任何一格可以聽示範（照假字規則唸）。「全表橫唸」一列一列由左到右，「全表直唸」一欄一欄由上到下；可選順著唸、倒車唸（從最後一格往回）或來回唸（唸完再倒車回來），跟著節拍器速度。<span id="recNoAu"></span></p>
     </div>
     <div id="recBody"></div>
   </section>
@@ -1805,7 +1806,7 @@ function drawRec(){var B=recBag();recV=B.v||"B";recP=Math.min((B.p[recV]||0),rec
       '<div class="rec-log"><span></span><span>第 1 次</span><span>第 2 次</span><span>第 3 次</span><span>日期</span>';
     for(var i=0;i<3;i++)h+='<input data-g="'+g.id+'" data-i="'+i+'" data-f="d" value="'+esc((L[i]||{}).d||"")+'" aria-label="第 '+(i+1)+' 次日期">';
     h+='<span>秒數</span>';for(i=0;i<3;i++)h+='<input data-g="'+g.id+'" data-i="'+i+'" data-f="s" value="'+esc((L[i]||{}).s||"")+'" inputmode="decimal" aria-label="第 '+(i+1)+' 次秒數">';
-    h+='</div><div class="rec-tools"><button type="button" class="btn red" data-act="time">⏱ 開始計時</button><span class="rec-clock" data-clock>0.0 秒</span><button type="button" class="btn" data-act="demo">▶ 示範全唸</button><button type="button" class="btn" data-act="stop">■ 停止</button><button type="button" class="btn" data-act="clr">清除記錄</button></div>'+
+    h+='</div><div class="rec-tools"><button type="button" class="btn red" data-act="time">⏱ 開始計時</button><span class="rec-clock" data-clock>0.0 秒</span><button type="button" class="btn" data-act="demo" data-o="row">▶ 全表橫唸</button><button type="button" class="btn" data-act="demo" data-o="col">▶ 全表直唸</button><span class="seg rec-dir" role="group" aria-label="唸的方向"><button type="button" data-dir="f" aria-pressed="'+(recBag().dir!=="b"&&recBag().dir!=="fb")+'">順著唸</button><button type="button" data-dir="b" aria-pressed="'+(recBag().dir==="b")+'">倒車唸</button><button type="button" data-dir="fb" aria-pressed="'+(recBag().dir==="fb")+'">來回唸</button></span><button type="button" class="btn" data-act="stop">■ 停止</button><button type="button" class="btn" data-act="clr">清除記錄</button></div>'+
       '<div class="rec-wrap"><table class="rec-t n'+g.n+'"><thead><tr><th></th>';
     for(i=0;i<g.n;i++)h+="<th>"+(i+1)+"</th>";h+="</tr></thead><tbody>";
     for(var r=0;r<g.n;r++){h+='<tr><th class="rn">'+(r+1)+"</th>";
@@ -1838,7 +1839,11 @@ $("recBody").addEventListener("click",function(e){var b=e.target.closest("button
   if(a==="time"){if(recRun&&recRun.card===card){recStopTimer(true);return;}recStopTimer(false);stopAll();
     var clk=card.querySelector("[data-clock]");recRun={card:card,t0:performance.now(),t:setInterval(function(){clk.textContent=((performance.now()-recRun.t0)/1000).toFixed(1)+" 秒";},100)};
     clk.classList.add("run");b.textContent="✅ 完成";return;}
-  if(a==="demo"){recStopTimer(false);var items=[];[].forEach.call(card.querySelectorAll("td button[data-w]"),function(x){var au2=REC.AU[x.getAttribute("data-w")];if(au2)items.push({k:au2[1],sid:au2[0],el:x.parentNode});});
+  if(b.hasAttribute("data-dir")){recBag().dir=b.getAttribute("data-dir");save();[].forEach.call($("recBody").querySelectorAll(".rec-dir button"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-dir")===recBag().dir);});return;}
+  if(a==="demo"){recStopTimer(false);var items=[],cells=[].slice.call(card.querySelectorAll("td button[data-w]")),n=Math.round(Math.sqrt(cells.length));
+    if(b.getAttribute("data-o")==="col"){var c2=[];for(var cc=0;cc<n;cc++)for(var rr=0;rr<n;rr++)c2.push(cells[rr*n+cc]);cells=c2;}
+    var dir=recBag().dir||"f";if(dir==="b")cells=cells.slice().reverse();else if(dir==="fb")cells=cells.concat(cells.slice(0,-1).reverse());
+    cells.forEach(function(x){var au2=REC.AU[x.getAttribute("data-w")];if(au2)items.push({k:au2[1],sid:au2[0],el:x.parentNode});});
     var sids={};items.forEach(function(it){sids[it.sid]=1;});Object.keys(sids).forEach(function(k){loadAudio(k);});seqPlay(items);return;}
   if(a==="stop"){stopAll();recStopTimer(false);return;}
   if(a==="clr"){var B=recBag();delete B.log[card.getAttribute("data-g")];save();drawRec();}});
