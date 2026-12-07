@@ -257,14 +257,14 @@ nav.modes button[aria-pressed="true"]{background:var(--coral);border-color:var(-
 @media (max-width:420px){.pb-btn{padding:7px 8px;font-size:.82rem}.pb-main{min-width:76px;padding:8px 12px}.pb-now small{display:none}}
 body{padding-bottom:84px}
 .rec-cover{position:relative;border-radius:14px;overflow:hidden;background:#ff8c4a}
-.rec-cover img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
+.rec-cover img{display:block;width:100%;height:auto}
 .rec-ttl{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;display:flex;flex-direction:column}
 .rec-ttl small{font-size:.85rem;font-weight:700;opacity:.9}.rec-ttl b{font-size:1.45rem;font-weight:900}.rec-ttl span{font-family:var(--latin);font-size:.9rem;opacity:.9}
 .rec-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px}
 .rec-info label{display:flex;flex-direction:column;font-size:.8rem;color:var(--soft);gap:2px}
 .rec-info input{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:6px 8px}
 .seg.rec-ver{margin:12px 0 0}
-.seg.rec-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-radius:16px;margin:10px 0}.seg.rec-pg>button{text-align:left;padding-left:12px;white-space:nowrap;font-size:.92rem}
+.seg.rec-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-radius:16px;margin:10px 0}.seg.rec-pg>button{text-align:left;padding:8px 12px;white-space:normal;line-height:1.35;font-size:.92rem}
 .rec-how p{margin:0 0 6px}
 .rec-grid{margin-top:14px}
 .rec-grid h3{margin:0 0 6px;font-size:1.05rem}.rec-grid h3 em{color:var(--coral);font-style:normal;font-family:var(--latin)}
@@ -286,7 +286,7 @@ table.rec-t td button em{color:#e2574c;font-style:normal}
 table.rec-t td button:hover{background:var(--coral-bg)}
 table.rec-t td.play button{background:var(--coral);color:#fff}table.rec-t td.play button em{color:#fff}
 table.rec-t td.na button{color:var(--soft)}
-@media (max-width:560px){.seg.rec-pg{grid-template-columns:1fr}.seg.rec-pg>button{white-space:normal}
+@media (max-width:560px){.seg.rec-pg{grid-template-columns:1fr}
   table.rec-t.n6,table.rec-t.n5{width:100%}table.rec-t.n6 td button,table.rec-t.n5 td button{min-width:0;font-size:.98rem;padding:10px 2px;letter-spacing:0}
   table.rec-t th{padding:2px}}
 .dc-cover{background:var(--coral);color:var(--coral-ink);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:2px}
@@ -965,8 +965,7 @@ section{display:flex;flex-direction:column;gap:14px}
 
   <section id="view-rec" hidden>
     <div class="rec-cover">
-      <img id="recCoverImg" src="img/rec/cover-basic.jpg" alt="My Phonics Record 拼讀訓練記錄冊封面" width="900" height="638">
-      <div class="rec-ttl"><small>SoR 美語・假字拼讀計時練習</small><b>拼讀訓練記錄冊</b><span>My Phonics Record</span></div>
+      <img id="recCoverImg" src="img/rec/head-basic.jpg" alt="拼讀訓練記錄冊 My Phonics Record" width="1600" height="480">
     </div>
     <div class="card rec-info">
       <label>學校 School<input id="recSchool" autocomplete="off"></label>
@@ -1797,7 +1796,7 @@ function recGrids(){if(recV==="B"){var pg=REC.B[recP];return pg.g.map(function(w
   var k=REC_AK[recP],ws=REC.A[k];return [{id:"A"+k,n:ws.length===100?10:5,w:ws,t:REC_AT[k]}];}
 function drawRec(){var B=recBag();recV=B.v||"B";recP=Math.min((B.p[recV]||0),recPages().length-1);
   [].forEach.call($("recVer").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===recV);});
-  $("recCoverImg").src=recV==="B"?"img/rec/cover-basic.jpg":"img/rec/cover-adv.jpg";
+  $("recCoverImg").src=recV==="B"?"img/rec/head-basic.jpg":"img/rec/head-adv.jpg";
   $("recPg").innerHTML=recPages().map(function(t,i){return '<button type="button" data-p="'+i+'" aria-pressed="'+(i===recP)+'">'+esc(t)+"</button>";}).join("");
   ["School","Class","Name","Age","Dur"].forEach(function(k){var e=$("rec"+k);if(document.activeElement!==e)e.value=B.info[k]||"";});
   var G=recGrids(),h="",na=0;
