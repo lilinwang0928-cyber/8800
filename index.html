@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<script>/* 在 GitHub Pages 開啟時：把網頁與音檔存在手機裡，第二次開啟幾乎不用等 */
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js");}catch(e){}</script>
 <meta name="theme-color" content="#d6705f">
 <meta name="apple-mobile-web-app-title" content="8800音">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -1359,7 +1361,14 @@ function audUnlock(){try{var c=ac();if(!audUnlocked){var b=c.createBuffer(1,1,22
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&actxP&&actxP.state!=="running"&&!PB.paused)try{actxP.resume();}catch(e){}});
 /* 預先載入積木音與目前這張表，第一次點就能馬上出聲 */
 setTimeout(function(){try{loadAudio("ph");loadAudio(sheet(cur).id);}catch(e){}},800);
-function loadAudio(id,cb){AUD_TRY=AUD_TRY||{};var a=AUD[id];if(a){if(a.buf){if(cb)cb(a);}else if(a.fail){if(cb)cb(null);}else if(cb)a.wait.push(cb);return;}
+/* 手機記憶體：每張表的示範音解開後約 30MB，最多留 3 張表（積木音永遠保留），最久沒用的自動釋放 */
+var AUD_LRU=[],AUD_KEEP=3;
+function audTouch(id){if(id==="ph")return;var i=AUD_LRU.indexOf(id);if(i>=0)AUD_LRU.splice(i,1);AUD_LRU.push(id);
+  while(AUD_LRU.length>AUD_KEEP){var old=AUD_LRU.shift(),o=AUD[old];
+    if(o&&o.buf&&!(curSrc&&curSrc.buffer===o.buf)){delete AUD[old];try{delete window.SOR_AUDIO[old];}catch(e){}
+      var el=document.querySelector('script[data-aud="'+old+'"]');if(el&&el.parentNode)el.parentNode.removeChild(el);}
+    else if(o){AUD_LRU.unshift(old);break;}}}
+function loadAudio(id,cb){AUD_TRY=AUD_TRY||{};var a=AUD[id];if(a){if(a.buf){audTouch(id);if(cb)cb(a);}else if(a.fail){if(cb)cb(null);}else if(cb)a.wait.push(cb);return;}
   a=AUD[id]={buf:null,map:null,wait:cb?[cb]:[],fail:false,tries:(AUD_TRY[id]||0)};
   var fin=function(x){var w=a.wait;a.wait=[];w.forEach(function(f){f(x);});};
   /* 手機網路不穩時下載常中斷：自動再試 2 次（間隔 1.5、3 秒），都失敗才顯示「載入失敗」 */
@@ -1367,10 +1376,10 @@ function loadAudio(id,cb){AUD_TRY=AUD_TRY||{};var a=AUD[id];if(a){if(a.buf){if(c
       try{delete window.SOR_AUDIO[id];}catch(e){}if(sc&&sc.parentNode)sc.parentNode.removeChild(sc);
       setTimeout(function(){loadAudio(id);w.forEach(function(f){AUD[id].wait.push(f);});},1500*(a.tries+1));return;}
     a.fail=true;AUD_TRY[id]=0;fin(null);noAudio();};
-  var sc=document.createElement("script");sc.src="audio/"+id+".js"+(a.tries?"?r="+a.tries:"");
+  var sc=document.createElement("script");sc.setAttribute("data-aud",id);sc.src="audio/"+id+".js"+(a.tries?"?r="+a.tries:"");
   sc.onload=function(){var d=window.SOR_AUDIO&&window.SOR_AUDIO[id];if(!d){bad();return;}a.map=d.m;
     try{var bin=atob(d.a),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-      var got=false,done=function(buf){if(got)return;got=true;a.buf=buf;delete d.a;fin(a);};
+      var got=false,done=function(buf){if(got)return;got=true;a.buf=buf;delete d.a;audTouch(id);fin(a);};
       var p=ac().decodeAudioData(u8.buffer,done,bad);if(p&&p.then)p.then(done,bad);}catch(e){bad();}};
   sc.onerror=bad;document.head.appendChild(sc);}
 function noAudio(){var n=$("voiceNote");if(!n)return;n.innerHTML='音檔下載失敗（已自動重試 3 次，可能是網路不穩）。請換到較穩的網路後按重試。<button type="button" class="btn" id="audRetry">↻ 重試</button>';
