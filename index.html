@@ -1375,6 +1375,7 @@ function pbSync(){var bar=$("pbar");if(!bar||!PB.last)return;
   var playing=!PB.paused&&(!!curSrc||!!sq||!!timer);
   if(playing)PB.closed=false;bar.hidden=PB.closed;bar.classList.toggle("on",playing);
   $("pbWord").textContent=PB.last.sid==="ph"?(LBL[PB.last.t]||"").replace("字尾 ","")+"（SoR專利注音）":pbLabel(PB.last.t);
+  if(PB.loading&&!curSrc){$("pbInfo").textContent="⏳ 音檔下載中，網路較慢請稍候…";bar.hidden=false;}else
   $("pbInfo").textContent=((sq||timer||PB.sq||(PB.paused&&PB.gstep))?"連續播放・"+store.bpm+" BPM":(PB.last.slow&&!PB.last.tch?"清晰跟讀 85%":"100%"))+(store.voice==="tch"?(PB.last.tch?"・老師錄音":"・尚未錄，播 AI"):"");
   var M=$("pbMain");if(PB.paused){M.textContent="▶ 繼續";M.setAttribute("aria-label","繼續播放");}
   else if(playing){M.textContent="⏸ 暫停";M.setAttribute("aria-label","暫停");}
@@ -1400,8 +1401,11 @@ function sheetOf(t){for(var i=0;i<SH.length;i++){var s=sheet(i);var cs=codas(s);
 function speak(t,sid,slow,cb){sid=sid||sheet(cur).id;var S=slow?"s":"";PB.last={t:t,sid:sid,slow:!!slow,tch:false};PB.paused=false;tpSync();
   if(store.voice==="tch"&&TCH.has(tKey(sid,t))){PB.last.tch=true;tPlay(tKey(sid,t),function(d){if(d){if(cb)cb(d);}else speakAI(t,sid,slow,cb);});return;}
   speakAI(t,sid,slow,cb);}
-function speakAI(t,sid,slow,cb){var S=slow?"s":"";
-  var go=function(a){var d=playClip(a,t);if(d){if(cb)cb(d);return true;}return false;};
+var reqN=0;
+function speakAI(t,sid,slow,cb){var S=slow?"s":"",me=++reqN,A=AUD[sid+S];
+  if(!(A&&A.buf)){PB.loading=true;pbSync();}
+  /* 網路慢時：音檔下載完才出聲；期間又點了別的格子，只播最後點的那一個，不會一次冒出好幾個聲音 */
+  var go=function(a){if(me!==reqN)return true;PB.loading=false;var d=playClip(a,t);if(d){if(cb)cb(d);return true;}return false;};
   loadAudio(sid+S,function(a){if(go(a))return;var o=sheetOf(t);if(o&&o!==sid)loadAudio(o+S,function(b){if(!go(b))noClip(t);});else noClip(t);});}
 function noClip(t){var m=$("ppMsg2");if(mode==="pp"&&m)m.textContent="「"+t+"」不在 8800 音表裡，沒有錄音。請用「從這張表抽一個」練習。";}
 /* ===== 老師真人錄音（存在這台裝置的瀏覽器 IndexedDB） ===== */
@@ -1529,7 +1533,7 @@ function seqPlay(list){stopAll();if(!list.length)return;sq={list:list.slice(),t:
     var it=sq.list.shift();tick(sq.n%4===0);beatLamp(sq.n);sq.n++;if(it.el){it.el.classList.add("play");it.el.scrollIntoView({block:"nearest",inline:"nearest"});sq.el=it.el;}
     if(it.fn)it.fn();speak(it.k,it.sid);};
   sq.step=step;step();sq.t=setInterval(step,60000/store.bpm);pbSync();}
-function stopAll(){seqStop();stopWU();if(timer){clearInterval(timer);timer=null;}queue=[];stopClip();PB.paused=false;PB.gstep=null;PB.sq=null;if(actxP&&actxP.state==="suspended")try{actxP.resume();}catch(e){}if(synth){try{synth.cancel();}catch(e){}}
+function stopAll(){reqN++;PB.loading=false;seqStop();stopWU();if(timer){clearInterval(timer);timer=null;}queue=[];stopClip();PB.paused=false;PB.gstep=null;PB.sq=null;if(actxP&&actxP.state==="suspended")try{actxP.resume();}catch(e){}if(synth){try{synth.cancel();}catch(e){}}
   var p=$("tbl").querySelector("td.play");if(p)p.classList.remove("play");$("beat").classList.remove("on");pbSync();}
 function startPlay(list,nb){stopAll();if(!nb&&$("back").checked&&list.length>1)list=list.concat(list.slice(0,-1).reverse());
   queue=list;beatN=0;var ms=60000/store.bpm;
@@ -1872,7 +1876,9 @@ function dcAu(w){return dcSet?(DCAU[w]||["01",w.toLowerCase()]):["01",dcKey(w)];
 function dcSay(w){var a=dcAu(w);speak(a[1],a[0]);}
 function dcCur(){return DCALL[dcSet].L[dcLv];}
 function dcRK(w){return (dcSet?dcSet+"|":"")+dcLv+":"+w;}
-function dcPre(){var o={};DCALL[dcSet].L.forEach(function(L){L.w.forEach(function(w){o[dcAu(w)[0]]=1;});});Object.keys(o).forEach(function(k){loadAudio(k);});}
+function dcPre(){var o=[],add=function(L){L.w.forEach(function(w){var k=dcAu(w)[0];if(o.indexOf(k)<0)o.push(k);});};
+  add(dcCur());DCALL[dcSet].L.forEach(add);
+  (function nx(i){if(i<o.length)loadAudio(o[i],function(){nx(i+1);});})(0);}   /* 一個接一個下載，先載目前這關用得到的，網路慢時不互搶頻寬 */
 var DC_CAT={s:{n:"短母音",c:"--c-s",tip:"短母音：母音短而有力。尾子音是 p、t、k（含 st、sp、mp、nt）時，母音要唸成快拍。"},
   l:{n:"長母音",c:"--c-l",tip:"長母音：字尾 e 不發音，但讓前面的母音唸它的長音；ee、oo 兩個字母合起來唸一個長音。"},
   r:{n:"捲舌母音",c:"--c-r",tip:"捲舌母音：母音後面的 r 要捲起來，和母音黏在一起唸成一個音，不要拆成兩拍。"},
