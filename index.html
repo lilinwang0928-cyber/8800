@@ -1820,7 +1820,7 @@ $("modes").addEventListener("click",function(e){var b=e.target.closest("button[d
 /* 點表上的母音積木：發出那顆積木的聲音 */
 function vuSay(s){var k=s.vu.map(function(u){return u.join("+");})[0];if(k){stopAll();speak(k,"ph");}}
 $("sheets").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.getAttribute("data-sheet");
-  if(e.target.closest(".us"))vuSay(sheet(i));setSheet(i);});
+  setSheet(i);if(e.target.closest(".us"))vuSay(sheet(i));});   /* 先換表（換表會停掉所有聲音）再發音，否則剛發出的聲音會被立刻停掉 */
 $("headBlk").addEventListener("click",function(){vuSay(sheet(cur));});
 $("tbl").addEventListener("click",function(e){var b=e.target.closest("td button");if(!b)return;stopAll();var o=b.getAttribute("data-o"),c=b.getAttribute("data-c");
   focusCell(o,c,true);drawSheets();speak(word(sheet(cur),o,c));});
