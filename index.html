@@ -1769,10 +1769,12 @@ $("cvPadBy").addEventListener("click",function(e){var b=e.target.closest("button
 /* ㉕sp ㉖st：s 唸長一點、停一下，讓後面的ㄅ、ㄉ聽得清楚 */
 var SLOWPAIR={"38>1":[0.20,50],"38>14":[0.26,130]};
 var PAIRNEXT={"38>1":"1b"};   /* ㉕sp：s 後面的 p 唸成只有氣流的ㄅ（沒有ㄜ） */
-function fastKeys(us){var ks=us.map(function(u){return u.join("+");});return ks.map(function(k,i){if(i>=ks.length-1)return k;
+/* ㉕sp：輕輕的 s（38s）立刻接不送氣的 p（1b），中間不加母音 */
+var PAIRSEQ={"38,1":["38s","1b"]};
+function fastKeys(us){var ks=us.map(function(u){return u.join("+");});if(PAIRSEQ[ks.join(",")])return PAIRSEQ[ks.join(",")].slice();return ks.map(function(k,i){if(i>=ks.length-1)return k;
   var sp=SLOWPAIR[k+">"+ks[i+1]];if(sp)return k+"~s"+(k+">"+ks[i+1]);return FASTD[k]?k+"~":k;}).map(function(k,i,arr){
     var prev=i?arr[i-1]:"",pm=/~s(.+)$/.exec(prev);return pm&&PAIRNEXT[pm[1]]?PAIRNEXT[pm[1]]:k;}).map(function(k){var mm=/^(.+?)~s(.+)$/.exec(k);return mm?mm[1]+"~s"+mm[2]:k;});}
-function gapAfter(k){var m=/~s(.+)$/.exec(k);return m?SLOWPAIR[m[1]][1]:/~$/.test(k)?0:90;}
+function gapAfter(k){if(k==="38s")return 10;var m=/~s(.+)$/.exec(k);return m?SLOWPAIR[m[1]][1]:/~$/.test(k)?0:90;}
 var SLOWPAIR_GAP=130;
 function unitsPlay(us,box){stopAll();var me=++reelTok,keys=fastKeys(us),bl=box?[].slice.call(box.querySelectorAll(".us > *")):[];
   var lit=function(i){bl.forEach(function(b,j){b.classList.toggle("say",j===i);});};
