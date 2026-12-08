@@ -1350,7 +1350,8 @@ try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 var audUnlocked=false;
 function audUnlock(){try{var c=ac();if(!audUnlocked){var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);audUnlocked=true;}
   if(c.state!=="running")c.resume();}catch(e){}}
-["touchstart","touchend","pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,audUnlock,{capture:true,passive:true});});
+/* iPhone 只把 touchend／click 算成「使用者點擊」，在這兩個時機解鎖才有效 */
+["touchend","click","keydown"].forEach(function(ev){document.addEventListener(ev,audUnlock,{capture:true,passive:true});});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&actxP&&actxP.state!=="running"&&!PB.paused)try{actxP.resume();}catch(e){}});
 /* 預先載入積木音與目前這張表，第一次點就能馬上出聲 */
 setTimeout(function(){try{loadAudio("ph");loadAudio(sheet(cur).id);}catch(e){}},800);
@@ -1366,7 +1367,7 @@ function loadAudio(id,cb){var a=AUD[id];if(a){if(a.buf){if(cb)cb(a);}else if(a.f
   sc.onerror=bad;document.head.appendChild(sc);}
 function noAudio(){var n=$("voiceNote");if(!n)return;n.innerHTML='音檔載入失敗（請確認 audio 資料夾和本頁放在同一層、網路正常）。<button type="button" class="btn" id="audRetry">↻ 重試</button>';
   $("audRetry").onclick=function(){Object.keys(AUD).forEach(function(k){if(AUD[k].fail)delete AUD[k];});n.textContent="";loadAudio(sheet(cur).id);};}
-var curSrc=null;
+var curSrc=null,playTok=0;
 /* ===== 下方播放控制列 ===== */
 var PB={last:null,paused:false,gstep:null,gms:0,closed:false};
 function pbLabel(t){var m=/^c(\d+)_(\d+)$/.exec(t||"");return m?cvWord(+m[1],+m[2]):(t||"—");}
@@ -1394,9 +1395,10 @@ function pbMain(){if(PB.paused)return pbResume();
   if(PB.last)speak(PB.last.t,PB.last.sid,PB.last.slow);}
 function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];if(!m)return false;
   try{if(curSrc)curSrc.stop();}catch(e){}
-  var c=ac(),src=c.createBufferSource();src.buffer=a.buf;src.connect(c.destination);
-  if(c.state!=="running"){try{c.resume();}catch(e){}}
-  src.start(0,m[0],m[1]);curSrc=src;actAdd("l");src.onended=function(){if(curSrc===src){curSrc=null;pbSync();}};pbSync();return m[1];}
+  var c=ac(),src=c.createBufferSource(),tok=++playTok;src.buffer=a.buf;src.connect(c.destination);
+  /* 聲音引擎還沒醒時：等它醒來再播；若這段時間又點了別顆，就不播舊的那顆 */
+  var go=function(){if(tok!==playTok)return;try{src.start(0,m[0],m[1]);}catch(e){}};
+  if(c.state==="running")go();else{try{c.resume().then(go,go);}catch(e){go();}}curSrc=src;actAdd("l");src.onended=function(){if(curSrc===src){curSrc=null;pbSync();}};pbSync();return m[1];}
 function sheetOf(t){for(var i=0;i<SH.length;i++){var s=sheet(i);var cs=codas(s);for(var j=0;j<ONS.length;j++)for(var k=0;k<cs.length;k++)if(word(s,ONS[j][0],cs[k])===t)return s.id;}return null;}
 function speak(t,sid,slow,cb){sid=sid||sheet(cur).id;var S=slow?"s":"";PB.last={t:t,sid:sid,slow:!!slow,tch:false};PB.paused=false;tpSync();
   if(store.voice==="tch"&&TCH.has(tKey(sid,t))){PB.last.tch=true;tPlay(tKey(sid,t),function(d){if(d){if(cb)cb(d);}else speakAI(t,sid,slow,cb);});return;}
@@ -1466,7 +1468,7 @@ $("tpImp").addEventListener("change",function(){var f=this.files[0];this.value="
   var ks=Object.keys(o.items),n=0;Promise.all(ks.map(function(k){return fetch(o.items[k]).then(function(r){return r.blob();}).then(function(b){return new Promise(function(res){tTx("readwrite",function(st){return st.put(b,k);},function(){TCH.add(k);delete TBUF[k];n++;res();});});});}))
     .then(function(){tpSync();$("tpMsg").textContent="匯入完成："+n+" 個錄音。";});});});
 tLoadKeys();
-function stopClip(){try{if(curSrc)curSrc.stop();}catch(e){}curSrc=null;}
+function stopClip(){playTok++;try{if(curSrc)curSrc.stop();}catch(e){}curSrc=null;}
 if(synth){pickVoice();if("onvoiceschanged" in synth)synth.onvoiceschanged=pickVoice;}
 
 /* 節拍器聲 */
