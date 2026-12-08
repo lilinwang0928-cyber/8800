@@ -490,6 +490,7 @@ table.g.m-txt td button .us{display:none}
 .choices button.ok{background:var(--done);color:var(--done-ink);border-color:var(--done-ink)}
 .choices button.no{background:var(--pink-bg);color:var(--pink-ink);border-color:var(--pink-ink)}
 
+#headBlk,#sheets .us{cursor:pointer}#headBlk:active .us,#sheets .us:active{transform:scale(.94)}
 /* 我的真字 */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{background:var(--star-bg);color:var(--star);border:1.5px solid var(--star);border-radius:999px;padding:2px 12px;font-family:var(--latin)}
@@ -637,7 +638,7 @@ section{display:flex;flex-direction:column;gap:14px}
   <div id="sheetArea">
     <div class="sheets" id="sheets"></div>
   </div>
-  <div class="head" id="headBox"><span id="headBlk"></span><div class="t" id="sheetTitle"></div><div class="alt" id="sheetAlt"></div><div class="n" id="sheetCount"></div><span class="sm" id="voiceNote"></span></div>
+  <div class="head" id="headBox"><span id="headBlk" role="button" tabindex="0" aria-label="點積木聽母音"></span><div class="t" id="sheetTitle"></div><div class="alt" id="sheetAlt"></div><div class="n" id="sheetCount"></div><span class="sm" id="voiceNote"></span></div>
 
   <!-- 音節表 -->
   <section id="view-grid">
@@ -1474,7 +1475,7 @@ function drawSheets(){var h="";SH.forEach(function(_,i){var s=sheet(i),n=Object.
   h+='<button type="button" data-sheet="'+i+'" aria-pressed="'+(i===cur)+'" title="表 '+s.num+' /'+s.ipa+'/ '+esc(s.alt)+'">'+seqHTML(s.vu)+'<span class="g">'+esc(s.v+(s.magic?"_e":""))+'</span><span class="bar"><i style="width:'+p+'%"></i></span></button>';});
   $("sheets").innerHTML=h;}
 function drawHead(){var s=sheet(cur),n=Object.keys(bag("read",s.id)).length,st=Object.keys(bag("star",s.id)).length;
-  $("headBlk").innerHTML=seqHTML(s.vu);
+  $("headBlk").innerHTML=seqHTML(s.vu);$("headBlk").title="點積木聽 /"+s.ipa+"/";
   $("sheetTitle").innerHTML="表 "+s.num+'<span class="ipa">/'+s.ipa+'/</span>';
   $("sheetAlt").textContent=s.alt;
   $("sheetCount").textContent="已讀 "+n+"／"+total(s)+" 格　·　真字 "+st+" 個";}
@@ -1794,7 +1795,11 @@ function setSheet(i){cur=i;store.sheet=i;save();stopAll();loadAudio(sheet(i).id)
   drawBlend();if(mode==="pad")drawPads();q=null;if(mode==="quiz")newQ();}
 
 $("modes").addEventListener("click",function(e){var b=e.target.closest("button[data-target]");if(b)setMode(b.getAttribute("data-target"));});
-$("sheets").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setSheet(+b.getAttribute("data-sheet"));});
+/* 點表上的母音積木：發出那顆積木的聲音 */
+function vuSay(s){var k=s.vu.map(function(u){return u.join("+");})[0];if(k){stopAll();speak(k,"ph");}}
+$("sheets").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.getAttribute("data-sheet");
+  if(e.target.closest(".us"))vuSay(sheet(i));setSheet(i);});
+$("headBlk").addEventListener("click",function(){vuSay(sheet(cur));});
 $("tbl").addEventListener("click",function(e){var b=e.target.closest("td button");if(!b)return;stopAll();var o=b.getAttribute("data-o"),c=b.getAttribute("data-c");
   focusCell(o,c,true);drawSheets();speak(word(sheet(cur),o,c));});
 $("starBtn").addEventListener("click",function(){var on=toggleStar(sel.o,sel.c);$("starBtn").className="btn"+(on?" on":"");});
