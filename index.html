@@ -1401,7 +1401,11 @@ function pbResume(){PB.paused=false;var c=actxP;
 function pbMain(){if(PB.paused)return pbResume();
   if(curSrc||sq||timer)return pbPause();
   if(PB.last)speak(PB.last.t,PB.last.sid,PB.last.slow);}
-function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];if(!m)return false;
+/* 快速連音：⑨ㄍ ⑩ㄎ ⑬ㄙ˙(/θ/) ⑯ㄔㄨ 後面接別的積木時，只唸子音本身，馬上接下一顆（不拖ㄜ、不停頓） */
+var FASTD={"21":0.06,"22":0.14,"40":0.16,"33+60":0.12};
+function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];
+  if(!m&&a&&a.map&&/~$/.test(w)){var b=a.map[w.slice(0,-1)],fd=FASTD[w.slice(0,-1)];if(b&&fd)m=a.map[w]=[b[0],Math.min(fd,b[1])];}
+  if(!m)return false;
   try{if(curSrc)curSrc.stop();}catch(e){}
   var c=ac(),src=c.createBufferSource(),tok=++playTok;src.buffer=a.buf;src.connect(c.destination);
   /* 聲音引擎還沒醒時：等它醒來再播；若這段時間又點了別顆，就不播舊的那顆 */
@@ -1562,11 +1566,11 @@ var reelTok=0;
 function reelPlay(which){var s=sheet(cur),us=which==="o"?onsU(bl.o):which==="r"?s.vu.concat(COU[bl.c]):units(s,bl.o,bl.c);
   var box=document.querySelector('.reel[data-reel="'+which+'"]'),blks=box?[].slice.call(box.querySelectorAll(".us .us > *, .us > .us > *")):[];
   if(box&&!blks.length)blks=[].slice.call(box.querySelector(".us").children);
-  stopAll();var me=++reelTok,keys=us.map(function(u){return u.join("+");});
+  stopAll();var me=++reelTok,keys=fastKeys(us);
   var lit=function(i){blks.forEach(function(b,j){b.classList.toggle("say",j===i);});};
   var step=function(i){if(me!==reelTok)return lit(-1);
     if(i>=keys.length){lit(-1);if(which==="a"){var mark=reqN;setTimeout(function(){if(me===reelTok&&reqN===mark)speak(word(s,bl.o,bl.c));},120);}return;}
-    lit(i);var mark=reqN+1;speak(keys[i],"ph",false,function(d){setTimeout(function(){if(reqN===mark)step(i+1);else lit(-1);},(d||.35)*1000+90);});};
+    lit(i);var mark=reqN+1;speak(keys[i],"ph",false,function(d){setTimeout(function(){if(reqN===mark)step(i+1);else lit(-1);},(d||.35)*1000+gapAfter(keys[i]));});};
   step(0);}
 document.addEventListener("click",function(e){var r=e.target.closest(".reel[data-reel]");if(r)reelPlay(r.getAttribute("data-reel"));});
 document.addEventListener("keydown",function(e){var r=e.target.closest&&e.target.closest(".reel[data-reel]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();reelPlay(r.getAttribute("data-reel"));}});
@@ -1761,10 +1765,12 @@ $("cvSet").addEventListener("click",function(e){var b=e.target.closest("button")
 $("cvDisp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cvs.disp=b.getAttribute("data-d");drawCV();});
 $("cvPadBy").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cvs.by=b.getAttribute("data-by");drawCV();});
 /* 表頭的頭子音、母音積木：點了依序唸出積木聲音 */
-function unitsPlay(us,box){stopAll();var me=++reelTok,keys=us.map(function(u){return u.join("+");}),bl=box?[].slice.call(box.querySelectorAll(".us > *")):[];
+function fastKeys(us){return us.map(function(u,i){var k=u.join("+");return (FASTD[k]&&i<us.length-1)?k+"~":k;});}
+function gapAfter(k){return /~$/.test(k)?0:90;}
+function unitsPlay(us,box){stopAll();var me=++reelTok,keys=fastKeys(us),bl=box?[].slice.call(box.querySelectorAll(".us > *")):[];
   var lit=function(i){bl.forEach(function(b,j){b.classList.toggle("say",j===i);});};
   var step=function(i){if(me!==reelTok||i>=keys.length)return lit(-1);lit(i);var mark=reqN+1;
-    speak(keys[i],"ph",false,function(d){setTimeout(function(){if(reqN===mark)step(i+1);else lit(-1);},(d||.35)*1000+90);});};
+    speak(keys[i],"ph",false,function(d){setTimeout(function(){if(reqN===mark)step(i+1);else lit(-1);},(d||.35)*1000+gapAfter(keys[i]));});};
   step(0);}
 function cvHead(e){var h=e.target.closest("th.cvh");if(!h)return false;
   var us=h.hasAttribute("data-ho")?CVO[+h.getAttribute("data-ho")][2]:CVV[+h.getAttribute("data-hv")][1];if(us.length)unitsPlay(us,h);return true;}
