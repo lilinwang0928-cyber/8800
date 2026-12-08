@@ -1402,7 +1402,7 @@ function pbMain(){if(PB.paused)return pbResume();
   if(curSrc||sq||timer)return pbPause();
   if(PB.last)speak(PB.last.t,PB.last.sid,PB.last.slow);}
 /* 快速連音：⑨ㄍ ⑩ㄎ ⑬ㄙ˙(/θ/) ⑯ㄔㄨ 後面接別的積木時，只唸子音本身，馬上接下一顆（不拖ㄜ、不停頓） */
-var FASTD={"21":0.06,"22":0.14,"40":0.16,"33+60":0.12};
+var FASTD={"21":0.06,"22":0.14,"40":0.16,"33+60":0.12,"38":0.15};   /* 38＝s：㉕sp ㉖st ㉗sk ㉘str 的 s 快速接下一顆 */
 function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];
   if(!m&&a&&a.map&&/~$/.test(w)){var b=a.map[w.slice(0,-1)],fd=FASTD[w.slice(0,-1)];if(b&&fd)m=a.map[w]=[b[0],Math.min(fd,b[1])];}
   if(!m)return false;
