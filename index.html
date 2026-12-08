@@ -1355,19 +1355,23 @@ function audUnlock(){try{var c=ac();if(!audUnlocked){var b=c.createBuffer(1,1,22
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&actxP&&actxP.state!=="running"&&!PB.paused)try{actxP.resume();}catch(e){}});
 /* 預先載入積木音與目前這張表，第一次點就能馬上出聲 */
 setTimeout(function(){try{loadAudio("ph");loadAudio(sheet(cur).id);}catch(e){}},800);
-function loadAudio(id,cb){var a=AUD[id];if(a){if(a.buf){if(cb)cb(a);}else if(a.fail){if(cb)cb(null);}else if(cb)a.wait.push(cb);return;}
-  a=AUD[id]={buf:null,map:null,wait:cb?[cb]:[],fail:false};
+function loadAudio(id,cb){AUD_TRY=AUD_TRY||{};var a=AUD[id];if(a){if(a.buf){if(cb)cb(a);}else if(a.fail){if(cb)cb(null);}else if(cb)a.wait.push(cb);return;}
+  a=AUD[id]={buf:null,map:null,wait:cb?[cb]:[],fail:false,tries:(AUD_TRY[id]||0)};
   var fin=function(x){var w=a.wait;a.wait=[];w.forEach(function(f){f(x);});};
-  var bad=function(){a.fail=true;fin(null);noAudio();};
-  var sc=document.createElement("script");sc.src="audio/"+id+".js";
+  /* 手機網路不穩時下載常中斷：自動再試 2 次（間隔 1.5、3 秒），都失敗才顯示「載入失敗」 */
+  var bad=function(){if(a.fail||a.buf)return;if(a.tries<2){AUD_TRY[id]=a.tries+1;var w=a.wait;delete AUD[id];
+      try{delete window.SOR_AUDIO[id];}catch(e){}if(sc&&sc.parentNode)sc.parentNode.removeChild(sc);
+      setTimeout(function(){loadAudio(id);w.forEach(function(f){AUD[id].wait.push(f);});},1500*(a.tries+1));return;}
+    a.fail=true;AUD_TRY[id]=0;fin(null);noAudio();};
+  var sc=document.createElement("script");sc.src="audio/"+id+".js"+(a.tries?"?r="+a.tries:"");
   sc.onload=function(){var d=window.SOR_AUDIO&&window.SOR_AUDIO[id];if(!d){bad();return;}a.map=d.m;
     try{var bin=atob(d.a),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
       var got=false,done=function(buf){if(got)return;got=true;a.buf=buf;delete d.a;fin(a);};
       var p=ac().decodeAudioData(u8.buffer,done,bad);if(p&&p.then)p.then(done,bad);}catch(e){bad();}};
   sc.onerror=bad;document.head.appendChild(sc);}
-function noAudio(){var n=$("voiceNote");if(!n)return;n.innerHTML='音檔載入失敗（請確認 audio 資料夾和本頁放在同一層、網路正常）。<button type="button" class="btn" id="audRetry">↻ 重試</button>';
+function noAudio(){var n=$("voiceNote");if(!n)return;n.innerHTML='音檔下載失敗（已自動重試 3 次，可能是網路不穩）。請換到較穩的網路後按重試。<button type="button" class="btn" id="audRetry">↻ 重試</button>';
   $("audRetry").onclick=function(){Object.keys(AUD).forEach(function(k){if(AUD[k].fail)delete AUD[k];});n.textContent="";loadAudio(sheet(cur).id);};}
-var curSrc=null,playTok=0;
+var curSrc=null,playTok=0,AUD_TRY={};
 /* ===== 下方播放控制列 ===== */
 var PB={last:null,paused:false,gstep:null,gms:0,closed:false};
 function pbLabel(t){var m=/^c(\d+)_(\d+)$/.exec(t||"");return m?cvWord(+m[1],+m[2]):(t||"—");}
