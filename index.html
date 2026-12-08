@@ -1522,7 +1522,7 @@ function drawTable(){var s=sheet(cur),cs=visCodas(s),rd=bag("read",s.id),sr=bag(
   cs.forEach(function(c){h+='<th'+(COU[c].length?' class="gh" role="button" tabindex="0" data-hc="'+esc(c)+'" title="點一下聽這個尾子音"':'')+'><span class="no">'+CIRC.charAt(cnum(c))+'</span>'+seqHTML(COU[c],"∅")+'<span class="lt">'+(c?"-"+esc(c):"沒有")+'</span></th>';});
   h+="</tr></thead><tbody>";
   ONS.forEach(function(on,oi){var o=on[0];
-    h+='<tr><th class="gh" role="button" tabindex="0" data-hr="'+oi+'" title="點頭子音或母音積木聽聲音"><div class="hb"><span class="no">'+CIRC.charAt(on[1])+'</span>'+seqHTML(on[2],"∅")+seqHTML(s.vu)+'<span class="lt">'+(o?esc(o):"—")+' <span class="vw">'+esc(s.v)+'</span></span></div></th>';
+    h+='<tr><th class="gh" role="button" tabindex="0" data-hr="'+oi+'" title="點一下聽頭子音（點母音積木聽母音）"><div class="hb"><span class="no">'+CIRC.charAt(on[1])+'</span>'+seqHTML(on[2],"∅")+seqHTML(s.vu)+'<span class="lt">'+(o?esc(o):"—")+' <span class="vw">'+esc(s.v)+'</span></span></div></th>';
     cs.forEach(function(c){var w=word(s,o,c),cl=sr[w]?"star":rd[w]?"read":"";if(o===sel.o&&c===sel.c)cl+=" sel";
       h+='<td class="'+cl+'"><button type="button" data-o="'+o+'" data-c="'+c+'" aria-label="'+w+'">'+seqHTML(units(s,o,c))+'<span class="w">'+esc(o)+rimeHTML(s,c)+'</span></button></td>';});
     h+="</tr>";});
@@ -1858,9 +1858,8 @@ $("headBlk").addEventListener("click",function(){vuSay(sheet(cur));});
 function gHead(e){var h=e.target.closest("th.gh");if(!h)return false;var s=sheet(cur),us;
   if(h.hasAttribute("data-hc"))us=COU[h.getAttribute("data-hc")];
   else{var on=ONS[+h.getAttribute("data-hr")],seqs=[].slice.call(h.querySelectorAll(".hb > .us")),hit=e.target.closest(".hb > .us"),k=seqs.indexOf(hit);
-    if(k===0&&on[2].length){unitsPlay(on[2],seqs[0]);return true;}
     if(k===1){unitsPlay(s.vu,seqs[1]);return true;}
-    us=on[2].concat(s.vu);}
+    if(on[2].length)unitsPlay(on[2],seqs[0]);return true;}   /* 頭子音照音素三階段的唸法單獨唸，不加母音 */
   if(us&&us.length)unitsPlay(us,h);return true;}
 $("tbl").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("th.gh")){e.preventDefault();gHead(e);}});
 $("tbl").addEventListener("click",function(e){if(gHead(e))return;var b=e.target.closest("td button");if(!b)return;stopAll();var o=b.getAttribute("data-o"),c=b.getAttribute("data-c");
