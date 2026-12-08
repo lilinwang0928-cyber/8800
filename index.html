@@ -1770,7 +1770,7 @@ $("cvPadBy").addEventListener("click",function(e){var b=e.target.closest("button
 var SLOWPAIR={"38>1":[0.20,50],"38>14":[0.26,130]};
 var PAIRNEXT={"38>1":"1b"};   /* ㉕sp：s 後面的 p 唸成只有氣流的ㄅ（沒有ㄜ） */
 /* ㉕sp：輕輕的 s（38s）立刻接不送氣的 p（1b），中間不加母音 */
-var PAIRSEQ={"38,1":["38s","1b"]};
+var PAIRSEQ={"38,1":["38s","1b"],"38,14":["38s","14b"],"38,21":["38s","21b"]};   /* ㉖st ㉗sk 比照 ㉕sp */
 function fastKeys(us){var ks=us.map(function(u){return u.join("+");});if(PAIRSEQ[ks.join(",")])return PAIRSEQ[ks.join(",")].slice();return ks.map(function(k,i){if(i>=ks.length-1)return k;
   var sp=SLOWPAIR[k+">"+ks[i+1]];if(sp)return k+"~s"+(k+">"+ks[i+1]);return FASTD[k]?k+"~":k;}).map(function(k,i,arr){
     var prev=i?arr[i-1]:"",pm=/~s(.+)$/.exec(prev);return pm&&PAIRNEXT[pm[1]]?PAIRNEXT[pm[1]]:k;}).map(function(k){var mm=/^(.+?)~s(.+)$/.exec(k);return mm?mm[1]+"~s"+mm[2]:k;});}
