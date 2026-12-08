@@ -492,6 +492,8 @@ table.g.m-txt td button .us{display:none}
 
 #headBlk,#sheets .us{cursor:pointer}#headBlk:active .us,#sheets .us:active{transform:scale(.94)}
 button,.tile,[role="button"],a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,.06)}
+.reel[data-reel]{cursor:pointer;transition:box-shadow .15s,transform .1s}.reel[data-reel]:hover{box-shadow:0 0 0 3px rgba(0,0,0,.06)}.reel[data-reel]:active{transform:scale(.98)}
+.reel .say{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
 /* 我的真字 */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{background:var(--star-bg);color:var(--star);border:1.5px solid var(--star);border-radius:999px;padding:2px 12px;font-family:var(--latin)}
@@ -695,11 +697,11 @@ section{display:flex;flex-direction:column;gap:14px}
     <p class="tip"><span aria-hidden="true">💬</span>指字練習。腦科學說，英文拼讀是一次又一次「眼到、口到、手到、心到」的歸納和積累。</p>
     <p class="hint">按「抽一個」，先自己把頭子音和韻尾拼起來唸出聲，再按「① 自然聆聽」核對；「② 清晰跟讀」放慢到 85%；「③ 挑戰模仿」聽完會自動開始錄音。</p>
     <div class="machine">
-      <div class="reel on"><small>頭子音</small><div class="us" id="bOnB"></div><div class="big" id="bOn">st</div></div>
+      <div class="reel on" role="button" tabindex="0" data-reel="o" title="點一下：依序唸出這幾顆積木"><small>頭子音</small><div class="us" id="bOnB"></div><div class="big" id="bOn">st</div></div>
       <div class="plus">＋</div>
-      <div class="reel ri"><small>母音＋尾子音</small><div class="us" id="bRiB"></div><div class="big" id="bRi"></div></div>
+      <div class="reel ri" role="button" tabindex="0" data-reel="r" title="點一下：依序唸出這幾顆積木"><small>母音＋尾子音</small><div class="us" id="bRiB"></div><div class="big" id="bRi"></div></div>
       <div class="plus">＝</div>
-      <div class="reel all"><small>合起來</small><div class="us" id="bAllB"></div><div class="big" id="bAll"></div></div>
+      <div class="reel all" role="button" tabindex="0" data-reel="a" title="點一下：一顆一顆唸，再唸整個字"><small>合起來</small><div class="us" id="bAllB"></div><div class="big" id="bAll"></div></div>
     </div>
     <div class="row">
       <button type="button" class="btn red" id="bSpin">抽一個</button>
@@ -1553,6 +1555,19 @@ function drawBpm(){$("bpm").innerHTML=[56,64,72,88,96].map(function(b){return '<
 
 /* ===== 拼讀機 ===== */
 var bl={o:"st",c:"mp"};
+/* 點方框：把框裡的積木一顆一顆唸出來（合起來＝逐顆唸完再唸整個字） */
+var reelTok=0;
+function reelPlay(which){var s=sheet(cur),us=which==="o"?onsU(bl.o):which==="r"?s.vu.concat(COU[bl.c]):units(s,bl.o,bl.c);
+  var box=document.querySelector('.reel[data-reel="'+which+'"]'),blks=box?[].slice.call(box.querySelectorAll(".us .us > *, .us > .us > *")):[];
+  if(box&&!blks.length)blks=[].slice.call(box.querySelector(".us").children);
+  stopAll();var me=++reelTok,keys=us.map(function(u){return u.join("+");});
+  var lit=function(i){blks.forEach(function(b,j){b.classList.toggle("say",j===i);});};
+  var step=function(i){if(me!==reelTok)return lit(-1);
+    if(i>=keys.length){lit(-1);if(which==="a"){var mark=reqN;setTimeout(function(){if(me===reelTok&&reqN===mark)speak(word(s,bl.o,bl.c));},120);}return;}
+    lit(i);var mark=reqN+1;speak(keys[i],"ph",false,function(d){setTimeout(function(){if(reqN===mark)step(i+1);else lit(-1);},(d||.35)*1000+90);});};
+  step(0);}
+document.addEventListener("click",function(e){var r=e.target.closest(".reel[data-reel]");if(r)reelPlay(r.getAttribute("data-reel"));});
+document.addEventListener("keydown",function(e){var r=e.target.closest&&e.target.closest(".reel[data-reel]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();reelPlay(r.getAttribute("data-reel"));}});
 function drawBlend(){var s=sheet(cur),cs=codas(s);if(cs.indexOf(bl.c)<0)bl.c=cs[0];if(window.bRecSync)bRecSync();
   var hide=$("bHide").checked;
   $("bOnB").innerHTML=seqHTML(onsU(bl.o),"∅");$("bOn").textContent=bl.o||"–";
