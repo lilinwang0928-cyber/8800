@@ -1404,7 +1404,7 @@ function pbMain(){if(PB.paused)return pbResume();
 /* 快速連音：⑨ㄍ ⑩ㄎ ⑬ㄙ˙(/θ/) ⑯ㄔㄨ 後面接別的積木時，只唸子音本身，馬上接下一顆（不拖ㄜ、不停頓） */
 var FASTD={"21":0.06,"22":0.14,"40":0.16,"33+60":0.12,"38":0.15};   /* 38＝s：㉕sp ㉖st ㉗sk ㉘str 的 s 快速接下一顆 */
 function playClip(a,w){var m=a&&a.buf&&a.map&&a.map[w];
-  if(!m&&a&&a.map&&/~s$/.test(w)){var b2=a.map[w.slice(0,-2)];if(b2)m=a.map[w]=[b2[0],Math.min(0.26,b2[1])];}
+  var sm=/^(.+?)~s(.+)$/.exec(w);if(!m&&a&&a.map&&sm){var b2=a.map[sm[1]];if(b2)m=a.map[w]=[b2[0],Math.min(SLOWPAIR[sm[2]][0],b2[1])];}
   if(!m&&a&&a.map&&/~$/.test(w)){var b=a.map[w.slice(0,-1)],fd=FASTD[w.slice(0,-1)];if(b&&fd)m=a.map[w]=[b[0],Math.min(fd,b[1])];}
   if(!m)return false;
   try{if(curSrc)curSrc.stop();}catch(e){}
@@ -1767,10 +1767,12 @@ $("cvDisp").addEventListener("click",function(e){var b=e.target.closest("button"
 $("cvPadBy").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cvs.by=b.getAttribute("data-by");drawCV();});
 /* 表頭的頭子音、母音積木：點了依序唸出積木聲音 */
 /* ㉕sp ㉖st：s 唸長一點、停一下，讓後面的ㄅ、ㄉ聽得清楚 */
-var SLOWPAIR={"38>1":[0.26,130],"38>14":[0.26,130]};
+var SLOWPAIR={"38>1":[0.20,50],"38>14":[0.26,130]};
+var PAIRNEXT={"38>1":"1b"};   /* ㉕sp：s 後面的 p 唸成只有氣流的ㄅ（沒有ㄜ） */
 function fastKeys(us){var ks=us.map(function(u){return u.join("+");});return ks.map(function(k,i){if(i>=ks.length-1)return k;
-  var sp=SLOWPAIR[k+">"+ks[i+1]];if(sp)return k+"~s";return FASTD[k]?k+"~":k;});}
-function gapAfter(k){return /~s$/.test(k)?SLOWPAIR_GAP:/~$/.test(k)?0:90;}
+  var sp=SLOWPAIR[k+">"+ks[i+1]];if(sp)return k+"~s"+(k+">"+ks[i+1]);return FASTD[k]?k+"~":k;}).map(function(k,i,arr){
+    var prev=i?arr[i-1]:"",pm=/~s(.+)$/.exec(prev);return pm&&PAIRNEXT[pm[1]]?PAIRNEXT[pm[1]]:k;}).map(function(k){var mm=/^(.+?)~s(.+)$/.exec(k);return mm?mm[1]+"~s"+mm[2]:k;});}
+function gapAfter(k){var m=/~s(.+)$/.exec(k);return m?SLOWPAIR[m[1]][1]:/~$/.test(k)?0:90;}
 var SLOWPAIR_GAP=130;
 function unitsPlay(us,box){stopAll();var me=++reelTok,keys=fastKeys(us),bl=box?[].slice.call(box.querySelectorAll(".us > *")):[];
   var lit=function(i){bl.forEach(function(b,j){b.classList.toggle("say",j===i);});};
