@@ -498,6 +498,12 @@ button,.tile,[role="button"],a{touch-action:manipulation;-webkit-tap-highlight-c
 .reel .say{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
 #tbl th.gh{cursor:pointer}#tbl th.gh:hover{background:rgba(0,0,0,.04)}#tbl .say{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
 #cvTbl th.cvh{cursor:pointer}#cvTbl th.cvh:hover{background:rgba(0,0,0,.04)}#cvTbl .say{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.pp-ons summary{cursor:pointer;line-height:1.6}
+.pp-ont{border-collapse:collapse;width:100%;margin-top:10px;font-size:.95rem}
+.pp-ont th,.pp-ont td{border-bottom:1px solid var(--rule2);padding:6px 8px;text-align:left;vertical-align:middle}
+.pp-ont td.w{font-family:var(--latin),var(--body);font-size:1.15rem;font-weight:700}
+.pp-ont .btn{padding:4px 10px;min-height:32px;font-family:var(--latin),var(--body)}
+@media (max-width:560px){.pp-ont th:nth-child(4),.pp-ont td:nth-child(4){display:none}.pp-ont th,.pp-ont td{padding:5px 4px}}
 /* 我的真字 */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{background:var(--star-bg);color:var(--star);border:1.5px solid var(--star);border-radius:999px;padding:2px 12px;font-family:var(--latin)}
@@ -998,7 +1004,7 @@ section{display:flex;flex-direction:column;gap:14px}
       <h2><span class="tag">寫的作業</span>我會聽音寫字：一個音素一格</h2>
       <div class="row">
         <label class="inl" for="ppIn">練習字</label>
-        <input id="ppIn" class="tx" type="text" value="s-t-o-p" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input id="ppIn" class="tx" type="text" value="b-o-b" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button type="button" class="btn" id="ppGo">產生格子</button>
         <button type="button" class="btn red" id="ppRnd">從這張表抽一個</button>
         <button type="button" class="btn pu" id="ppHear">🔊 聽音</button>
@@ -1006,8 +1012,12 @@ section{display:flex;flex-direction:column;gap:14px}
         <div class="seg" id="ppMode"><button type="button" data-m="blk">SoR專利注音</button><button type="button" data-m="hand">手寫</button></div><span class="seg inktool" role="group" aria-label="筆或板擦"><button type="button" data-tool="pen" aria-pressed="true">✏️ 筆</button><button type="button" data-tool="erase" aria-pressed="false">🧽 板擦</button></span>
       </div>
       <p class="hint" id="ppMsg2" style="margin-top:8px;color:var(--coral)"></p>
-      <p class="hint" style="margin-top:8px">用「-」分隔音素，例如 s-t-o-p、l-i_e-n（i_e 表示 i…e 一起算一個音素）。點積木依序放進格子，點已放的格子可以拿掉。</p>
+      <p class="hint" style="margin-top:8px">用「-」分隔音素，例如 b-o-b、l-i_e-n（i_e 表示 i…e 一起算一個音素）。點積木依序放進格子，點已放的格子可以拿掉。</p>
     </div>
+    <details class="card pp-ons" open><summary><b>複合頭子音怎麼拆？</b>　照 8800 音的積木組合：疊成一顆的算 1 格，分開兩顆的算 2 格</summary>
+      <table class="pp-ont" id="ppOnT"></table>
+      <p class="sm" style="margin:6px 0 0">點例字可以直接放進上面的練習字。</p>
+    </details>
     <div id="pp" style="display:flex;flex-direction:column;gap:12px"></div>
     <p class="sm">三階段規劃原理發想：SoR 正音師 進翔老師（<a href="https://www.facebook.com/share/r/1DXCFrbmPg/" target="_blank" rel="noopener">原始貼文</a>）</p>
   </section>
@@ -1723,6 +1733,13 @@ $("pp").addEventListener("click",function(e){var sl=e.target.closest(".bx.slot")
   if(b.id==="ppLetChk"){ppLChk=true;drawPP();return;}
   if(b.id==="ppHintBtn"){ppHint=!ppHint;drawPP();}});
 $("ppGo").addEventListener("click",function(){setPP(ppParse($("ppIn").value));});
+/* 複合頭子音拆法（依 8800 音積木組合）：th、dr、tr＝1 格；sp、st、sk＝s＋1 格；str＝s＋tr */
+(function(){var L=[["th",[[40]],"th","1","th-i-n"],["dr",[[32,60]],"dr","1","dr-o-p"],["tr",[[33,60]],"tr","1","tr-i-p"],
+   ["sp",[[38],[1]],"s-p","2","s-p-i-n"],["st",[[38],[14]],"s-t","2","s-t-o-p"],["sk",[[38],[21]],"s-k","2","s-k-i-p"],["str",[[38],[32,60]],"s-tr","2","s-tr-i-p"]];
+  $("ppOnT").innerHTML='<thead><tr><th>頭子音</th><th>8800 音積木</th><th>拆成</th><th>格數</th><th>例字</th></tr></thead><tbody>'+L.map(function(r){
+    return '<tr><td class="w">'+r[0]+'</td><td>'+seqHTML(r[1])+'</td><td class="w">'+r[2]+'</td><td>'+r[3]+' 格</td><td><button type="button" class="btn" data-ppex="'+r[4]+'">'+r[4]+'</button></td></tr>';}).join("")+'</tbody>';
+  $("ppOnT").addEventListener("click",function(e){var b=e.target.closest("[data-ppex]");if(!b)return;$("ppIn").value=b.getAttribute("data-ppex");setPP(ppParse($("ppIn").value));
+    $("ppIn").scrollIntoView({behavior:"smooth",block:"center"});});})();
 $("ppIn").addEventListener("keydown",function(e){if(e.key==="Enter")setPP(ppParse($("ppIn").value));});
 $("ppRnd").addEventListener("click",function(){var s=sheet(cur),sw=segWord(s,rnd(ONS)[0],rnd(codas(s)));setPP(sw.u,sw.a);});
 $("ppHear").addEventListener("click",function(){speak(ppJoin(ppParse($("ppIn").value)));});
